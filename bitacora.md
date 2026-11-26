@@ -201,3 +201,60 @@ Registro de progreso, decisiones y estado actual del proyecto.
 
 - Configurar `ServerName` para eliminar la advertencia AH00558.
 - Configurar VirtualHost apuntando document root a `public/` del proyecto CycleSync+.
+
+## Actualización - 2026-11-26 (preparación para GitHub)
+
+### Actividades realizadas
+
+- [x] Confirmado que `app/config/database.local.php` está ignorado por Git y no incluido en el commit.
+- [x] Agregado `.gitattributes` para normalizar EOL y marcar binarios (PDF/JPEG/DOCX).
+- [x] Agregado `LICENSE` (MIT).
+- [x] Actualizado `README.md` con enfoque de despliegue VPS, requisitos, aviso no médico y pasos de instalación/configuración.
+- [x] Verificado que no haya secretos obvios versionados; el archivo local de BD permanece sin trackear.
+- [x] Creado commit inicial local en rama `main` (`e0d3431`, "Initial MVP: CycleSync+ app"). **Sin push**.
+
+### Estado actual
+
+- Repositorio Git local listo para conectar remoto y pushear.
+- No hay remoto configurado.
+- `database.local.php` sigue ignorado.
+
+### Próximos pasos
+
+- Agregar remoto GitHub: `git remote add origin <URL_REPO>`.
+- Push: `git push -u origin main`.
+
+## Actualización - 2026-11-26 (consulta de visualización)
+
+### Actividades realizadas
+
+- [x] Usuario consultó cómo visualizar la aplicación.
+- [x] Se proporcionaron instrucciones para visualizar en VPS (recomendado por el usuario) y nota sobre alternativa local con servidor PHP embebido.
+
+## Actualización - 2026-11-26 (configuración local BD)
+
+### Actividades realizadas
+
+- [x] Usuario solicitó crear `app/config/database.local.php`.
+- [x] Se verificó que el archivo ya existía; se actualizó su contenido para plantilla VPS (usuario `cyclesync_user`, password placeholder `CAMBIA_ESTA_PASSWORD`, comentario VPS). Archivo permanece ignorado por Git.
+
+## Actualización - 2026-11-26 (modo demo sin BD)
+
+### Actividades realizadas
+
+- [x] Usuario solicitó probar la app sin base de datos para visualización.
+- [x] Agregado `demo_mode` en `app/config/app.php` y helper `Database::isDemo()`.
+- [x] Adaptados modelos para funcionar en modo demo usando sesión PHP (sin persistencia): `UserModel`, `CycleModel`, `SymptomModel`, `DiaryModel`, `PredictionModel`, `NotificationModel`, `RecommendationModel` (recomendaciones por defecto).
+- [x] Agregado aviso visible en layout: "Modo demo activo: no se usa MySQL y los datos no se guardan de forma permanente".
+- [x] Verificación sintaxis PHP (`php -l`) en archivos modificados: OK.
+
+### Estado actual
+
+- La app puede visualizarse sin MySQL con `demo_mode=true`.
+- Los datos de demo viven en sesión y se pierden al cerrarla/reiniciar el servidor.
+- Cambios de modo demo están en el workspace local (pendientes de commit/push si se quiere desplegar desde GitHub).
+
+### Próximos pasos
+
+- Para uso real/persistente, configurar MySQL y poner `demo_mode=false`.
+- Para visualizar en VPS sin BD: desplegar código con `demo_mode=true`, configurar Apache/PHP y document root a `public/`.

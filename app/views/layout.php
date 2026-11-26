@@ -32,6 +32,9 @@ $flashes = get_flash();
     </div>
   </header>
   <main class="container">
+    <?php if (Database::isDemo()): ?>
+      <div class="alert alert-error">Modo demo activo: no se usa MySQL y los datos no se guardan de forma permanente.</div>
+    <?php endif; ?>
     <?php foreach ($flashes as $f): ?>
       <div class="alert alert-<?= e($f['type']) ?>"><?= e($f['message']) ?></div>
     <?php endforeach; ?>

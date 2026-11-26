@@ -22,4 +22,9 @@ final class Database {
         ]);
         return self::$pdo;
     }
+
+    public static function isDemo(): bool {
+        $app = require __DIR__ . '/../config/app.php';
+        return !empty($app['demo_mode']);
+    }
 }
