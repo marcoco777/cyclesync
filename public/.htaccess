@@ -1,0 +1,15 @@
+# Configuración base para Apache (ajustar según VPS)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Servir archivos/directorios existentes directamente
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Enrutar el resto a index.php (activar cuando exista router)
+    RewriteRule ^ index.php [L]
+</IfModule>

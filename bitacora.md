@@ -1,0 +1,203 @@
+# Bitácora del proyecto - CycleSync
+
+Registro de progreso, decisiones y estado actual del proyecto.
+
+## Entrada inicial - 2026-11-26
+
+### Estado actual
+
+- El workspace `C:\cyclesync` no es un repositorio Git.
+- No se detectó código fuente en el directorio raíz; existen principalmente documentos y diagramas del proyecto.
+- Archivos presentes:
+  - `SRS entregable cycleSync.docx`
+  - `DiagramaDeClasesCycleSync.pdf`
+  - `CycleSync_diagrama_casos_de_uso.pdf`
+  - `Diagrama de actividades Cycle sync.pdf`
+  - `Diagrama de secuencia proyecto.jpeg`
+  - `Diagrama de estados proyecto.jpeg`
+  - `Diagrama de despliegue proyecto.jpeg`
+
+### Decisiones
+
+- Se creó `claude.md` para centralizar preferencias, convenciones y contexto de trabajo.
+- Se creó `bitacora.md` para registrar progreso, decisiones y estado del proyecto.
+
+### Progreso
+
+- [x] Revisar contenido inicial del workspace.
+- [x] Crear archivo de preferencias (`claude.md`).
+- [x] Crear archivo de bitácora (`bitacora.md`).
+
+### Próximos pasos sugeridos
+
+- Revisar el SRS y diagramas para extraer requisitos, alcance y arquitectura esperada.
+- Definir stack tecnológico y estructura inicial del repositorio.
+- Inicializar control de versiones si se desea dar seguimiento formal al proyecto.
+- Registrar nuevas decisiones y avances en esta bitácora.
+
+## Actualización - 2026-11-26
+
+### Progreso
+
+- [x] Revisar SRS (`SRS entregable cycleSync.docx`) extrayendo contenido desde el DOCX.
+- [x] Extraer texto de diagramas PDF legibles: clases, actividades.
+- [x] Intentar revisar diagramas de casos de uso PDF y diagramas JPEG (secuencia, estados, despliegue).
+- [x] Completar `claude.md` con contexto del proyecto, requisitos, modelo de dominio, flujo inicial y pendientes.
+
+### Hallazgos
+
+- **SRS**: Define CycleSync+ como app de seguimiento menstrual; incluye RF-01..RF-10, RNF-01..RNF-05, restricciones, supuestos y decisiones pendientes SP-01..SP-04.
+- **Diagrama de clases**: Entidades Usuaria, Ciclo, Fase, Sintoma, EntradaDiario, Prediccion, Recomendacion con atributos/relaciones clave.
+- **Diagrama de actividades**: Flujo de registro, validación, confirmación por correo, formulario inicial, ciclo irregular (18-45 días), notificaciones opcionales y generación de pronóstico.
+- **Casos de uso PDF**: sin texto extraíble por `pypdf`; requiere revisión manual/visual.
+- **Diagramas JPEG**: presentes, pero no interpretables automáticamente por el modelo actual; requieren revisión manual.
+
+### Decisiones
+
+- `claude.md` se trata como contexto operativo para agentes; prioriza SRS como fuente de verdad.
+- Los puntos ambiguos/no extraíbles se registran como pendientes en lugar de asumirse.
+
+### Próximos pasos
+
+- Revisar manualmente diagramas JPEG y `CycleSync_diagrama_casos_de_uso.pdf` para completar actores/casos/secuencia/estados/despliegue.
+- Cerrar SP-01..SP-04 con interesados.
+- Definir stack, estructura de código, comandos y estrategia de pruebas antes de implementar.
+
+## Actualización - 2026-11-26 (stack y estructura)
+
+### Actividades realizadas
+
+- [x] Actualizar `claude.md` con stack definido: HTML, CSS y JS puros; backend PHP; base de datos MySQL.
+- [x] Definir estructura de proyecto para GitHub y despliegue en VPS (document root en `public/`, lógica en `app/`, SQL en `database/`, docs en `docs/`).
+- [x] Reorganizar documentación existente: mover SRS a `docs/` y diagramas a `docs/diagramas/`.
+- [x] Crear archivos base del repositorio: `.gitignore`, `README.md`.
+- [x] Crear estructura base de carpetas: `app/config`, `app/controllers`, `app/models`, `app/views`, `app/helpers`, `database/migrations`, `database/seeds`, `public/assets/css`, `public/assets/js`, `public/assets/img`, `scripts`.
+- [x] Crear archivos iniciales: `public/index.php`, `public/.htaccess`, `public/assets/css/app.css`, `public/assets/js/app.js`, `app/config/database.example.php`, `scripts/deploy-vps.sh`, `.gitkeep` en migrations/seeds.
+
+### Decisiones
+
+- Se usará stack sin frameworks: HTML/CSS/JS en frontend, PHP puro en backend, MySQL en persistencia.
+- El despliegue objetivo será GitHub -> VPS mediante `git clone/pull`; el servidor web debe apuntar a `public/`.
+- Las credenciales/secretos no se versionan; se incluye `app/config/database.example.php` como plantilla.
+- Toda actividad futura debe registrarse en esta bitácora.
+
+### Estado actual
+
+- Estructura base lista para iniciar implementación.
+- No hay lógica de negocio, autenticación, base de datos real ni rutas implementadas.
+- El workspace aún no es repositorio Git.
+
+### Próximos pasos
+
+- Inicializar repositorio Git y hacer primer commit.
+- Diseñar esquema MySQL basado en diagrama de clases/SRS.
+- Implementar configuración de conexión PDO/MySQLi y layout base.
+- Definir flujo de autenticación (registro/login) y protección de sesiones.
+
+## Actualización - 2026-11-26 (desarrollo MVP)
+
+### Actividades realizadas
+
+- [x] Confirmado con usuario: usar `claude.md` como referencia (no existe `cloud.md`).
+- [x] Confirmado con usuario: inicializar Git.
+- [x] Confirmado con usuario: generar queries SQL según necesidades; no ejecutar cambios en MySQL local.
+- [x] Confirmado con usuario: simular envíos de correo (RF-08/RF-09).
+- [x] Inicializado repositorio Git en `C:\cyclesync` (`git init`, rama `main`).
+- [x] Creado esquema SQL:
+  - `database/migrations/001_create_database.sql`
+  - `database/migrations/002_create_tables.sql` (usuarias, ciclos, fases, sintomas, entradas_diario, predicciones, recomendaciones, notificaciones, formularios_iniciales)
+  - `database/seeds/001_seed_recomendaciones.sql`
+- [x] Implementada base PHP MVC simple sin framework:
+  - Bootstrap/config/helpers: `app/bootstrap.php`, `app/config/app.php`, `app/config/database.php`, `app/helpers/*.php`
+  - Modelos: User, Cycle, Symptom, Diary, Prediction, Recommendation, Notification.
+  - Controladores: Auth, Dashboard, Cycle, Diary, Recommendation, Notification.
+  - Router/front controller: `public/index.php`.
+- [x] Implementadas vistas HTML/CSS/JS puras:
+  - Layout, home, registro/login, dashboard, ciclos/calendario, diario, recomendaciones, notificaciones.
+  - Assets: `public/assets/css/app.css`, `public/assets/js/app.js` (calendario simple por JS).
+- [x] Seguridad básica: sesiones, `password_hash/password_verify`, CSRF, consultas preparadas PDO, escape HTML.
+- [x] Correo simulado: confirmación de cuenta y activación de recordatorios generan registros en `notificaciones` con estado `simulado`.
+- [x] Predicción aproximada provisional: se genera con >=2 ciclos completos; marcada como aproximada y no médica. Pendiente ajustar por SP-01/SP-02.
+- [x] README actualizado con instalación local XAMPP y despliegue GitHub->VPS.
+- [x] Verificación: `php -l` ejecutado con `C:\xampp\php\php.exe` sobre todos los archivos PHP en `app/` y `public/index.php`; sin errores de sintaxis.
+
+### Decisiones / supuestos provisionales
+
+- **SP-01/SP-02**: se asume provisionalmente mínimo 2 ciclos completos y método de promedio simple para predicción; debe validarse.
+- **SP-03**: recomendaciones seed son contenido general de bienestar, pendiente validación de fuente/contenido.
+- **SP-04**: no se implementó retención/eliminación avanzada; queda pendiente política de datos.
+- RF-06/RF-07 se implementan de forma inicial con estimación de fase por fecha de último ciclo (ciclo 28 días provisional) y recomendaciones por fase.
+- No se ejecutaron queries en MySQL local; solo se entregaron scripts.
+
+### Pendientes
+
+- Ejecutar migraciones en entorno MySQL/XAMPP o VPS.
+- Completar formulario inicial del diagrama de actividades (tabla creada, UI/flujo pendiente).
+- Implementar CRUD completo/edición/eliminación, validaciones UX y manejo de errores de BD más detallado.
+- Revisar manualmente diagramas JPEG/casos de uso y ajustar flujos.
+- Preparar commit inicial y remoto GitHub cuando el usuario lo indique.
+
+## Actualización - 2026-11-26 (configuración XAMPP y BD)
+
+### Actividades realizadas
+
+- [x] Confirmado por usuario: se puede usar XAMPP; **no hacer push** todavía.
+- [x] Creado `app/config/database.local.php` con configuración local XAMPP por defecto (`127.0.0.1:3306`, BD `cyclesync`, usuario `root`, contraseña vacía). Archivo ignorado por `.gitignore`.
+- [x] Verificado MySQL XAMPP. Inicialmente no conectaba (`10061`); se inició MySQL con `C:\xampp\mysql_start.bat`.
+- [x] Ejecutadas migraciones en MySQL local:
+  - `001_create_database.sql`
+  - `002_create_tables.sql`
+  - `001_seed_recomendaciones.sql`
+- [x] Verificada creación de tablas en `cyclesync`: `ciclos`, `entradas_diario`, `fases`, `formularios_iniciales`, `notificaciones`, `predicciones`, `recomendaciones`, `sintomas`, `usuarias`.
+- [x] Verificadas recomendaciones seed insertadas (4 registros). Se reinsertaron vía PDO para asegurar UTF-8 correcto en datos con acentos.
+
+### Estado actual
+
+- Base de datos local XAMPP creada y con esquema inicial.
+- Configuración local de conexión creada (`database.local.php`), no versionada.
+- No se realizaron commits/push por instrucción del usuario.
+
+## Actualización - 2026-11-26 (cambio a despliegue VPS)
+
+### Actividades realizadas
+
+- [x] Registrada instrucción del usuario: **no trabajar con XAMPP ni Apache**; las pruebas se realizarán en VPS.
+- [x] Se mantienen los scripts SQL y la estructura del proyecto para despliegue en VPS.
+- [x] Se preparan instrucciones para crear la base de datos en el VPS (entregadas al usuario en la conversación).
+
+### Decisiones
+
+- Entorno objetivo de prueba/despliegue: **VPS Linux** (no XAMPP/Apache local).
+- No se realizarán más acciones sobre XAMPP/Apache local salvo solicitud explícita.
+- No hacer push al repositorio remoto por ahora.
+
+### Estado actual
+
+- Código y scripts SQL listos en el workspace.
+- `app/config/database.local.php` existe solo como configuración local previa; en VPS debe crearse un `database.local.php` propio con credenciales del servidor.
+- BD de producción/pruebas debe crearse en el VPS usando los scripts de `database/migrations/` y `database/seeds/`.
+
+### Próximos pasos
+
+- Crear BD y usuario MySQL en VPS.
+- Ejecutar migraciones/seed en VPS.
+- Configurar `app/config/database.local.php` en VPS.
+- Configurar servidor web del VPS con document root en `public/`.
+
+## Actualización - 2026-11-26 (incidencia Apache en VPS)
+
+### Actividades realizadas
+
+- [x] Usuario reportó un problema al verificar el estado de `apache2` en VPS Ubuntu y adjuntó una captura de pantalla.
+- [x] No fue posible interpretar la imagen adjunta en este entorno (el modelo no soporta entrada de imagen).
+- [x] Se proporcionaron comandos de diagnóstico; el usuario compartió salida de `systemctl status apache2`.
+- [x] Diagnóstico: Apache2 **inició correctamente** (`Started apache2.service`). El mensaje `AH00558: Could not reliably determine the server's fully qualified domain name` es una **advertencia**, no un error bloqueante.
+
+### Estado actual
+
+- Apache2 activo/iniciado en VPS. Advertencia AH00558 pendiente de ajuste opcional (ServerName).
+
+### Próximos pasos
+
+- Configurar `ServerName` para eliminar la advertencia AH00558.
+- Configurar VirtualHost apuntando document root a `public/` del proyecto CycleSync+.

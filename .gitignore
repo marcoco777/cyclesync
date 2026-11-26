@@ -1,0 +1,27 @@
+# Dependencias / paquetes
+/vendor/
+/node_modules/
+
+# Entornos y secretos
+.env
+.env.*
+*.local.php
+app/config/database.local.php
+app/config/config.local.php
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Caché / temporales
+/cache/
+/tmp/
+/storage/
+/uploads/
+
+# Bases de datos locales/exportaciones sensibles
+*.sql.backup
+*.dump
