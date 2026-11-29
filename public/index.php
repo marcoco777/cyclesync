@@ -16,9 +16,10 @@ try {
             case 'symptom.store': CycleController::storeSymptom(); break;
             case 'diary.store': DiaryController::store(); break;
             case 'notifications.toggle': NotificationController::toggle(); break;
+            case 'onboarding.store': OnboardingController::store(); break;
             default:
                 http_response_code(404);
-                echo 'Acci?n no encontrada';
+                echo 'Acción no encontrada';
                 exit;
         }
     }
@@ -54,6 +55,9 @@ try {
         case 'notifications':
             NotificationController::index();
             break;
+        case 'onboarding':
+            OnboardingController::show();
+            break;
         default:
             http_response_code(404);
             view('home', ['title' => 'Inicio']);
@@ -61,7 +65,7 @@ try {
 } catch (Throwable $e) {
     error_log('[CycleSync] ' . $e->getMessage());
     http_response_code(500);
-    $msg = 'Ocurri? un error interno.';
+    $msg = 'Ocurrió un error interno.';
     if (ini_get('display_errors')) { $msg .= ' ' . $e->getMessage(); }
     if (!headers_sent()) {
         echo '<h1>Error</h1><p>' . htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') . '</p>';

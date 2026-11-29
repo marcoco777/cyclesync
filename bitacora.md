@@ -247,14 +247,29 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Adaptados modelos para funcionar en modo demo usando sesión PHP (sin persistencia): `UserModel`, `CycleModel`, `SymptomModel`, `DiaryModel`, `PredictionModel`, `NotificationModel`, `RecommendationModel` (recomendaciones por defecto).
 - [x] Agregado aviso visible en layout: "Modo demo activo: no se usa MySQL y los datos no se guardan de forma permanente".
 - [x] Verificación sintaxis PHP (`php -l`) en archivos modificados: OK.
+- [x] Commit de modo demo ya presente en `origin/main` (`05b0bd1`). Usuario reportó que `/var/www/cyclesync` no existe en VPS; se indicó clonar el repo.
+
+## Actualización - 2026-11-29 (UI/flujo: encoding, calendario por fases, formulario inicial)
+
+### Actividades realizadas
+
+- [x] Corregidos textos con caracteres dañados (ej. `Iniciar sesi?n`, `menstruaci?n`) en vistas/controladores clave: `layout`, `public/index.php`, `auth`, `dashboard`, `cycles`, `CycleController`, `AuthController`.
+- [x] Calendario actualizado para mostrar **fases por color** además del periodo registrado: menstrual, folicular, ovulación, lútea. Se agregó leyenda y estilos CSS.
+- [x] Lógica de calendario en `public/assets/js/app.js`: usa fecha de inicio/duración de ciclo (provisional, pendiente SP-02); la fase menstrual prioriza rangos registrados.
+- [x] Implementado formulario inicial del diagrama de actividades:
+  - `app/models/OnboardingModel.php` (upsert; soporte demo/sesión)
+  - `app/controllers/OnboardingController.php` (validación, marca irregular 18-45, crea ciclo inicial, activa recordatorios simulados)
+  - `app/views/onboarding/form.php`
+  - Rutas/agregado en `app/bootstrap.php`, `public/index.php`, enlace en navegación.
+  - Login redirige a `onboarding` para completar el flujo inicial.
+- [x] Verificación sintaxis PHP en archivos modificados: OK.
 
 ### Estado actual
 
-- La app puede visualizarse sin MySQL con `demo_mode=true`.
-- Los datos de demo viven en sesión y se pierden al cerrarla/reiniciar el servidor.
-- Cambios de modo demo están en el workspace local (pendientes de commit/push si se quiere desplegar desde GitHub).
+- Cambios listos en workspace; pendientes de commit/push para que el VPS los tome por `git pull`.
+- La estimación de fases en calendario es provisional (SP-02 pendiente).
 
 ### Próximos pasos
 
-- Para uso real/persistente, configurar MySQL y poner `demo_mode=false`.
-- Para visualizar en VPS sin BD: desplegar código con `demo_mode=true`, configurar Apache/PHP y document root a `public/`.
+- Commit y push de estos cambios.
+- En VPS: `git pull`, `apache2ctl configtest`, `systemctl reload apache2`, verificar en navegador.

@@ -16,6 +16,7 @@ $flashes = get_flash();
       <nav class="nav">
         <?php if ($user): ?>
           <a href="<?= e(base_url('/index.php?page=dashboard')) ?>">Dashboard</a>
+          <a href="<?= e(base_url('/index.php?page=onboarding')) ?>">Formulario inicial</a>
           <a href="<?= e(base_url('/index.php?page=cycles')) ?>">Ciclos</a>
           <a href="<?= e(base_url('/index.php?page=diary')) ?>">Diario</a>
           <a href="<?= e(base_url('/index.php?page=recommendations')) ?>">Recomendaciones</a>
@@ -25,7 +26,7 @@ $flashes = get_flash();
             <button type="submit" class="link-btn">Salir</button>
           </form>
         <?php else: ?>
-          <a href="<?= e(base_url('/index.php?page=login')) ?>">Iniciar sesi?n</a>
+          <a href="<?= e(base_url('/index.php?page=login')) ?>">Iniciar sesión</a>
           <a href="<?= e(base_url('/index.php?page=register')) ?>">Crear cuenta</a>
         <?php endif; ?>
       </nav>
@@ -41,7 +42,7 @@ $flashes = get_flash();
     <?php require $viewFile; ?>
   </main>
   <footer class="footer container">
-    <small>CycleSync+ no sustituye valoraci?n m?dica. Predicciones aproximadas.</small>
+    <small>CycleSync+ no sustituye valoración médica. Predicciones aproximadas.</small>
   </footer>
   <script src="<?= e(base_url('/assets/js/app.js')) ?>"></script>
 </body>

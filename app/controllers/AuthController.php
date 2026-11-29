@@ -62,7 +62,7 @@ final class AuthController {
         }
         Auth::login($user);
         set_flash('success', 'Sesi?n iniciada correctamente.');
-        redirect(base_url('/index.php?page=dashboard'));
+        redirect(base_url('/index.php?page=onboarding'));
     }
 
     public static function logout(): void {

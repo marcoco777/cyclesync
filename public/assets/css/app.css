@@ -26,6 +26,17 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccc;border-
 .inline-form{display:inline} .check{display:flex;gap:10px;align-items:center} .check input{width:auto}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-head{font-size:.8rem;color:var(--muted);text-align:center;padding:6px 0}
 .cal-day{min-height:44px;border:1px solid var(--border);border-radius:8px;padding:6px;font-size:.85rem;background:#fff}
-.cal-day.empty{background:transparent;border:none}.cal-day.period{background:#f1e6ff;border-color:#cdb2f0;font-weight:700}
+.cal-day.empty{background:transparent;border:none}
+.cal-day.phase-menstrual{background:#ffd8e1;border-color:#f2a7ba;font-weight:700}
+.cal-day.phase-folicular{background:#dff3ff;border-color:#9fd0f0}
+.cal-day.phase-ovulacion{background:#fff1c9;border-color:#efcf76;font-weight:700}
+.cal-day.phase-lutea{background:#e7ddff;border-color:#bca3e6}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px}
+.legend-item{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;color:var(--muted)}
+.legend-dot{width:14px;height:14px;border-radius:4px;border:1px solid var(--border);display:inline-block}
+.legend-dot.phase-menstrual{background:#ffd8e1;border-color:#f2a7ba}
+.legend-dot.phase-folicular{background:#dff3ff;border-color:#9fd0f0}
+.legend-dot.phase-ovulacion{background:#fff1c9;border-color:#efcf76}
+.legend-dot.phase-lutea{background:#e7ddff;border-color:#bca3e6}
 @media (max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.nav-wrap{align-items:flex-start;flex-direction:column}}
 @media (max-width:360px){.container{width:min(1100px,calc(100% - 20px))} .card{padding:16px}}
