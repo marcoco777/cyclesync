@@ -8,6 +8,6 @@
 </section>
 <section class="grid-3">
   <article class="card"><h3>Calendario</h3><p>Registra inicio/fin del ciclo y visualiza tu historial.</p></article>
-  <article class="card"><h3>Diario emocional</h3><p>Lleva un registro privado de emociones y estado de ?nimo.</p></article>
+  <article class="card"><h3>Diario emocional</h3><p>Lleva un registro privado de emociones y estado de ánimo.</p></article>
   <article class="card"><h3>Bienestar</h3><p>Recibe recomendaciones generales según fase estimada y registros.</p></article>
 </section>

@@ -10,12 +10,12 @@
       <input type="number" name="duracion_ciclo_dias" min="15" max="60" required value="<?= e((string)old('duracion_ciclo_dias')) ?>">
     </label>
     <label>Síntomas del periodo
-      <textarea name="sintomas_periodo" rows="2" placeholder="Ej. c?licos, dolor de cabeza"><?= e((string)old('sintomas_periodo')) ?></textarea>
+      <textarea name="sintomas_periodo" rows="2" placeholder="Ej. cólicos, dolor de cabeza"><?= e((string)old('sintomas_periodo')) ?></textarea>
     </label>
-    <label class="check"><input type="checkbox" name="toma_medicamento" value="1" <?= old('toma_medicamento')?'checked':'' ?>> ?Tomas alg?n medicamento?</label>
-    <label class="check"><input type="checkbox" name="usa_anticonceptivo" value="1" <?= old('usa_anticonceptivo')?'checked':'' ?>> ?Usas alg?n método anticonceptivo?</label>
-    <label class="check"><input type="checkbox" name="padece_trastorno_hormonal" value="1" <?= old('padece_trastorno_hormonal')?'checked':'' ?>> ?Padeces alg?n trastorno hormonal?</label>
-    <label class="check"><input type="checkbox" name="vida_sexual_activa" value="1" <?= old('vida_sexual_activa')?'checked':'' ?>> ?Tienes vida sexual activa?</label>
+    <label class="check"><input type="checkbox" name="toma_medicamento" value="1" <?= old('toma_medicamento')?'checked':'' ?>> ¿Tomas algún medicamento?</label>
+    <label class="check"><input type="checkbox" name="usa_anticonceptivo" value="1" <?= old('usa_anticonceptivo')?'checked':'' ?>> ¿Usas algún método anticonceptivo?</label>
+    <label class="check"><input type="checkbox" name="padece_trastorno_hormonal" value="1" <?= old('padece_trastorno_hormonal')?'checked':'' ?>> ¿Padeces algún trastorno hormonal?</label>
+    <label class="check"><input type="checkbox" name="vida_sexual_activa" value="1" <?= old('vida_sexual_activa')?'checked':'' ?>> ¿Tienes vida sexual activa?</label>
     <label class="check"><input type="checkbox" name="activar_notificaciones" value="1" <?= old('activar_notificaciones')?'checked':'' ?>> Activar recordatorios del ciclo por correo (simulados)</label>
     <button class="btn" type="submit">Crear mi plan</button>
   </form>

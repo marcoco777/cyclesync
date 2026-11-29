@@ -20,8 +20,8 @@ final class DiaryController {
 
         $errors = [];
         if (!Validator::date($fecha)) $errors[] = 'La fecha es inválida.';
-        if (!Validator::required($estado)) $errors[] = 'El estado de ?nimo es obligatorio.';
-        if (!Validator::required($emocion)) $errors[] = 'La emoci?n es obligatoria.';
+        if (!Validator::required($estado)) $errors[] = 'El estado de ánimo es obligatorio.';
+        if (!Validator::required($emocion)) $errors[] = 'La emoción es obligatoria.';
         if ($errors) { foreach($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=diary')); }
 
         DiaryModel::upsert($userId, [

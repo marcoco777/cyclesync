@@ -26,6 +26,6 @@ final class RecommendationController {
         if ($dayInCycle <= 5) return 'Menstrual';
         if ($dayInCycle <= 13) return 'Folicular';
         if ($dayInCycle <= 15) return 'Ovulación';
-        return 'L?tea';
+        return 'Lútea';
     }
 }

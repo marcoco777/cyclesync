@@ -283,6 +283,15 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Verificación `php -l` OK en bootstrap/controladores afectados.
 - [x] Commit y push realizados a `origin/main` (`a936fd1`).
 
+## Actualización - 2026-11-29 (ajuste fino encoding y signos ¿?)
+
+### Actividades realizadas
+
+- [x] Corregidos signos de apertura de interrogación en formulario inicial: `¿Tomas...`, `¿Usas...`, `¿Padeces...`, `¿Tienes...`.
+- [x] Corregidos acentos restantes: `cólicos` (placeholder), `ánimo/emoción` (diario/controlador), `valoración médica` (recomendaciones), `Configuración` (notificaciones), `Lútea` (controladores), `notificación/generarán` (notificaciones).
+- [x] Verificado que `app.js` ya contiene `Mié` y `Sáb` en UTF-8; si el navegador muestra mal, es caché.
+- [x] `php -l` OK en vistas/controladores modificados.
+
 ### Estado actual
 
-- Texto en español debe renderizar correctamente con UTF-8. Si el navegador tenía caché, puede requerir recarga forzada.
+- Cambios listos para commit/push. En VPS: `git pull`, recargar Apache, y forzar recarga del navegador (`Ctrl+F5`) para refrescar JS/CSS cacheados.

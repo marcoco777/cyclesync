@@ -30,9 +30,9 @@ final class NotificationController {
                 'cuerpo' => 'Has activado los recordatorios de CycleSync+. Este envío es simulado.',
                 'estado' => 'simulado',
             ]);
-            set_flash('success', 'Recordatorios activados. Se simuló una notificaci?n.');
+            set_flash('success', 'Recordatorios activados. Se simuló una notificación.');
         } else {
-            set_flash('success', 'Recordatorios desactivados. No se generar?n notificaciones.');
+            set_flash('success', 'Recordatorios desactivados. No se generarán notificaciones.');
         }
         redirect(base_url('/index.php?page=notifications'));
     }
