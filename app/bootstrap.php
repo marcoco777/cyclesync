@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+ini_set('default_charset', 'UTF-8');
+mb_internal_encoding('UTF-8');
+header('Content-Type: text/html; charset=UTF-8');
+
 session_start();
 
 $configApp = require __DIR__ . '/config/app.php';

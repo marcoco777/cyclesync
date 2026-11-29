@@ -19,7 +19,7 @@ final class DiaryController {
         $nota = trim((string)($_POST['nota'] ?? ''));
 
         $errors = [];
-        if (!Validator::date($fecha)) $errors[] = 'La fecha es inv?lida.';
+        if (!Validator::date($fecha)) $errors[] = 'La fecha es inválida.';
         if (!Validator::required($estado)) $errors[] = 'El estado de ?nimo es obligatorio.';
         if (!Validator::required($emocion)) $errors[] = 'La emoci?n es obligatoria.';
         if ($errors) { foreach($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=diary')); }

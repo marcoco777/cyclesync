@@ -22,8 +22,8 @@ final class OnboardingController {
         $activarNotif = isset($_POST['activar_notificaciones']) ? 1 : 0;
 
         $errors = [];
-        if (!Validator::date($fecha)) $errors[] = 'La fecha del ?ltimo periodo es inv?lida.';
-        if (!Validator::intRange($duracion, 15, 60)) $errors[] = 'La duraci?n del ciclo debe estar entre 15 y 60 d?as.';
+        if (!Validator::date($fecha)) $errors[] = 'La fecha del Último periodo es inválida.';
+        if (!Validator::intRange($duracion, 15, 60)) $errors[] = 'La duración del ciclo debe estar entre 15 y 60 días.';
         if ($errors) { foreach ($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=onboarding')); }
 
         $duracionInt = (int)$duracion;
@@ -63,13 +63,13 @@ final class OnboardingController {
             NotificationModel::create($userId, [
                 'tipo' => 'recordatorio_activado',
                 'asunto' => 'Recordatorios del ciclo activados',
-                'cuerpo' => 'Has activado los recordatorios del ciclo. Este env?o es simulado.',
+                'cuerpo' => 'Has activado los recordatorios del ciclo. Este envío es simulado.',
                 'estado' => 'simulado',
             ]);
         }
 
         $msg = 'Formulario inicial guardado. Se gener? tu plan inicial.';
-        if ($irregular) $msg .= ' El ciclo fue marcado como irregular (fuera de 18-45 d?as).';
+        if ($irregular) $msg .= ' El ciclo fue marcado como irregular (fuera de 18-45 días).';
         if ($activarNotif === 1) $msg .= ' Recordatorios activados (simulados).';
         set_flash('success', $msg);
         redirect(base_url('/index.php?page=dashboard'));

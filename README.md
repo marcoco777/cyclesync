@@ -2,7 +2,7 @@
 
 Aplicaci?n web para seguimiento personal del ciclo menstrual.
 
-> **Aviso**: CycleSync+ no proporciona diagn?stico m?dico ni sustituye la valoraci?n de un profesional de salud. Las predicciones son estimaciones aproximadas.
+> **Aviso**: CycleSync+ no proporciona diagnóstico médico ni sustituye la valoración de un profesional de salud. Las predicciones son estimaciones aproximadas.
 
 ## Stack
 
@@ -48,7 +48,7 @@ Aplicaci?n web para seguimiento personal del ciclo menstrual.
    ```bash
    cp app/config/database.example.php app/config/database.local.php
    ```
-   Editar `app/config/database.local.php` con host, BD, usuario y contrase?a.
+   Editar `app/config/database.local.php` con host, BD, usuario y contraseña.
 5. Configurar el servidor web para que el **document root** apunte a `public/`.
 6. Verificar permisos y habilitar HTTPS.
 
@@ -61,12 +61,12 @@ Aplicaci?n web para seguimiento personal del ciclo menstrual.
 
 ## Estado funcional (MVP)
 
-- Registro/login/logout con sesiones PHP y contrase?as hasheadas.
+- Registro/login/logout con sesiones PHP y contraseñas hasheadas.
 - Confirmaci?n de cuenta y recordatorios simulados (registro en tabla `notificaciones`).
-- Registro de ciclos y s?ntomas.
+- Registro de ciclos y síntomas.
 - Diario emocional privado por usuaria.
-- Predicci?n aproximada del pr?ximo periodo (provisional: requiere >=2 ciclos completos; SP-01/SP-02 pendientes).
-- Recomendaciones generales por fase estimada (contenido pendiente de validaci?n SP-03).
+- Predicción aproximada del pr?ximo periodo (provisional: requiere >=2 ciclos completos; SP-01/SP-02 pendientes).
+- Recomendaciones generales por fase estimada (contenido pendiente de validación SP-03).
 
 ## Documentaci?n
 

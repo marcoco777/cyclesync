@@ -28,10 +28,10 @@ final class CycleController {
         $notas = trim((string)($_POST['notas'] ?? ''));
 
         $errors = [];
-        if (!Validator::date($inicio)) $errors[] = 'La fecha de inicio es inv?lida.';
-        if ($fin !== '' && !Validator::date($fin)) $errors[] = 'La fecha de fin es inv?lida.';
+        if (!Validator::date($inicio)) $errors[] = 'La fecha de inicio es inválida.';
+        if ($fin !== '' && !Validator::date($fin)) $errors[] = 'La fecha de fin es inválida.';
         if ($inicio && $fin && $fin < $inicio) $errors[] = 'La fecha de fin no puede ser anterior al inicio.';
-        if ($duracionCiclo !== '' && !Validator::intRange($duracionCiclo, 15, 60)) $errors[] = 'La duraci?n del ciclo debe estar entre 15 y 60 d?as.';
+        if ($duracionCiclo !== '' && !Validator::intRange($duracionCiclo, 15, 60)) $errors[] = 'La duración del ciclo debe estar entre 15 y 60 días.';
         if ($intensidad !== '' && !Validator::intRange($intensidad, 1, 5)) $errors[] = 'La intensidad debe estar entre 1 y 5.';
 
         if ($errors) {
@@ -70,7 +70,7 @@ final class CycleController {
 
         self::generatePredictionIfPossible($userId, $cycleId);
 
-        set_flash('success', 'Ciclo registrado correctamente.' . ($esIrregular ? ' Se marc? como irregular por duraci?n fuera de 18-45 d?as.' : ''));
+        set_flash('success', 'Ciclo registrado correctamente.' . ($esIrregular ? ' Se marcó como irregular por duración fuera de 18-45 días.' : ''));
         redirect(base_url('/index.php?page=cycles'));
     }
 
@@ -84,8 +84,8 @@ final class CycleController {
         $notas = trim((string)($_POST['notas'] ?? ''));
 
         $errors = [];
-        if (!Validator::date($fecha)) $errors[] = 'Fecha de s?ntoma inv?lida.';
-        if (!Validator::required($tipo)) $errors[] = 'El tipo de s?ntoma es obligatorio.';
+        if (!Validator::date($fecha)) $errors[] = 'Fecha de síntoma inválida.';
+        if (!Validator::required($tipo)) $errors[] = 'El tipo de síntoma es obligatorio.';
         if ($intensidad !== '' && !Validator::intRange($intensidad, 1, 5)) $errors[] = 'Intensidad debe estar entre 1 y 5.';
         if ($errors) { foreach ($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=cycles')); }
 
@@ -96,13 +96,13 @@ final class CycleController {
             'intensidad' => $intensidad !== '' ? (int)$intensidad : null,
             'notas' => $notas,
         ]);
-        set_flash('success', 'S?ntoma registrado.');
+        set_flash('success', 'Síntoma registrado.');
         redirect(base_url('/index.php?page=cycles&date=' . urlencode($fecha)));
     }
 
     private static function generatePredictionIfPossible(int $userId, ?int $cycleId): void {
         $count = CycleModel::countCompleteByUser($userId);
-        if ($count < 2) return; // SP-01 pendiente: usando 2 como m?nimo provisional.
+        if ($count < 2) return; // SP-01 pendiente: usando 2 como mínimo provisional.
         $avg = CycleModel::averageCycleLength($userId);
         $latest = CycleModel::latestByUser($userId);
         if (!$avg || !$latest) return;

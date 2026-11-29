@@ -9,7 +9,7 @@
       </label>
       <button class="btn" type="submit">Guardar configuraci?n</button>
     </form>
-    <p class="muted">Si est?n desactivados, no se generan notificaciones.</p>
+    <p class="muted">Si están desactivados, no se generan notificaciones.</p>
   </article>
   <article class="card">
     <h2>Historial de notificaciones simuladas</h2>

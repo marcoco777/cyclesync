@@ -59,7 +59,7 @@ function verify_csrf(): void {
     $token = $_POST['_csrf'] ?? '';
     if (!is_string($token) || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
         http_response_code(419);
-        exit('CSRF token inv?lido.');
+        exit('CSRF token inválido.');
     }
 }
 
@@ -70,7 +70,7 @@ function method_is(string $method): bool {
 function require_post(): void {
     if (!method_is('POST')) {
         http_response_code(405);
-        exit('M?todo no permitido.');
+        exit('Método no permitido.');
     }
     verify_csrf();
 }

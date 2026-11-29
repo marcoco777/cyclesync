@@ -253,7 +253,7 @@ Registro de progreso, decisiones y estado actual del proyecto.
 
 ### Actividades realizadas
 
-- [x] Corregidos textos con caracteres dañados (ej. `Iniciar sesi?n`, `menstruaci?n`) en vistas/controladores clave: `layout`, `public/index.php`, `auth`, `dashboard`, `cycles`, `CycleController`, `AuthController`.
+- [x] Corregidos textos con caracteres dañados (ej. `Iniciar sesión`, `menstruación`) en vistas/controladores clave: `layout`, `public/index.php`, `auth`, `dashboard`, `cycles`, `CycleController`, `AuthController`.
 - [x] Calendario actualizado para mostrar **fases por color** además del periodo registrado: menstrual, folicular, ovulación, lútea. Se agregó leyenda y estilos CSS.
 - [x] Lógica de calendario en `public/assets/js/app.js`: usa fecha de inicio/duración de ciclo (provisional, pendiente SP-02); la fase menstrual prioriza rangos registrados.
 - [x] Implementado formulario inicial del diagrama de actividades:

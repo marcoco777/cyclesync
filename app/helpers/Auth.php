@@ -36,7 +36,7 @@ final class Auth {
 
     public static function requireAuth(): void {
         if (!self::check()) {
-            set_flash('error', 'Debes iniciar sesi?n.');
+            set_flash('error', 'Debes iniciar sesión.');
             redirect(base_url('/index.php?page=login'));
         }
     }

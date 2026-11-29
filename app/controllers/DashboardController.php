@@ -29,7 +29,7 @@ final class RecommendationControllerPhase {
         $dayInCycle = ($days % 28) + 1;
         if ($dayInCycle <= 5) return 'Menstrual';
         if ($dayInCycle <= 13) return 'Folicular';
-        if ($dayInCycle <= 15) return 'Ovulaci?n';
+        if ($dayInCycle <= 15) return 'Ovulación';
         return 'L?tea';
     }
 }

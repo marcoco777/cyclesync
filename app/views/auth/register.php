@@ -11,10 +11,10 @@
     <label>Edad (opcional)
       <input type="number" name="edad" min="10" max="99" value="<?= e((string)old('edad')) ?>">
     </label>
-    <label>Contrase?a
+    <label>Contraseña
       <input type="password" name="password" required minlength="8">
     </label>
-    <label>Confirmar contrase?a
+    <label>Confirmar contraseña
       <input type="password" name="password_confirmation" required minlength="8">
     </label>
     <button class="btn" type="submit">Registrarme</button>

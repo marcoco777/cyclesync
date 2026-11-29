@@ -1,7 +1,7 @@
 <section class="card">
   <h2>Recomendaciones de bienestar</h2>
   <p><strong>Fase estimada:</strong> <?= e($phase ?? 'Sin datos suficientes') ?></p>
-  <p class="muted">Recomendaciones orientativas de autocuidado. No sustituyen valoraci?n m?dica. Contenido pendiente de validaci?n (SP-03).</p>
+  <p class="muted">Recomendaciones orientativas de autocuidado. No sustituyen valoración m?dica. Contenido pendiente de validación (SP-03).</p>
 </section>
 <section class="grid-2">
   <?php foreach ($recommendations as $r): ?>
