@@ -271,5 +271,18 @@ Registro de progreso, decisiones y estado actual del proyecto.
 
 ### Próximos pasos
 
-- Commit y push de estos cambios.
-- En VPS: `git pull`, `apache2ctl configtest`, `systemctl reload apache2`, verificar en navegador.
+- Verificar en navegador tras recarga forzada.
+
+## Actualización - 2026-11-29 (corrección encoding UTF-8)
+
+### Actividades realizadas
+
+- [x] Se detectaron caracteres dañados (`?`) en múltiples archivos por mojibake.
+- [x] Se corrigieron acentos/ñ en vistas, controladores, helpers y README usando reemplazos UTF-8.
+- [x] Se agregó en `app/bootstrap.php`: `ini_set('default_charset','UTF-8')`, `mb_internal_encoding('UTF-8')` y header `Content-Type: text/html; charset=UTF-8`.
+- [x] Verificación `php -l` OK en bootstrap/controladores afectados.
+- [x] Commit y push realizados a `origin/main` (`a936fd1`).
+
+### Estado actual
+
+- Texto en español debe renderizar correctamente con UTF-8. Si el navegador tenía caché, puede requerir recarga forzada.
