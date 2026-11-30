@@ -45,14 +45,14 @@
 </section>
 <section class="card">
   <h2>Calendario del ciclo (mes actual)</h2>
-  <div id="calendar" data-cycles='<?= e(json_encode($cycles, JSON_UNESCAPED_UNICODE)) ?>'></div>
+  <div id="calendar" data-phases='<?= e(json_encode($phaseMap, JSON_UNESCAPED_UNICODE)) ?>'></div>
   <div class="calendar-legend">
     <span class="legend-item"><span class="legend-dot phase-menstrual"></span>Menstrual</span>
     <span class="legend-item"><span class="legend-dot phase-folicular"></span>Folicular</span>
     <span class="legend-item"><span class="legend-dot phase-ovulacion"></span>Ovulación</span>
     <span class="legend-item"><span class="legend-dot phase-lutea"></span>Lútea</span>
   </div>
-  <p class="muted">Los días se colorean por fase estimada (cálculo provisional, pendiente SP-02). La fase menstrual prioriza los días de periodo registrados.</p>
+  <p class="muted">Fases estimadas con el método definido en SP-02: duración promedio de los ciclos y ovulación aproximada 14 días antes del próximo periodo. La fase menstrual prioriza los días de periodo registrados. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
 </section>
 <section class="card">
   <h2>Síntomas recientes</h2>

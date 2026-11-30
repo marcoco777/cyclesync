@@ -5,14 +5,19 @@ final class CycleController {
     public static function index(): void {
         Auth::requireAuth();
         $userId = Auth::id();
-        $cycles = CycleModel::allByUser($userId);
+        $context = CycleCalculator::forUser($userId);
+        $cycles = $context['cycles'];
+        $onboarding = $context['onboarding'];
         $symptoms = SymptomModel::recentByUser($userId);
         $prediction = PredictionModel::latestByUser($userId);
+        $today = new DateTimeImmutable('today');
+        $phaseMap = CycleCalculator::phaseMap($cycles, $onboarding, (int)$today->format('Y'), (int)$today->format('n'));
         view('cycles/index', [
             'title' => 'Ciclos y calendario',
             'cycles' => $cycles,
             'symptoms' => $symptoms,
             'prediction' => $prediction,
+            'phaseMap' => $phaseMap,
         ]);
     }
 
@@ -68,7 +73,7 @@ final class CycleController {
             ]);
         }
 
-        self::generatePredictionIfPossible($userId, $cycleId);
+        self::generatePrediction($userId);
 
         set_flash('success', 'Ciclo registrado correctamente.' . ($esIrregular ? ' Se marcó como irregular por duración fuera de 18-45 días.' : ''));
         redirect(base_url('/index.php?page=cycles'));
@@ -100,27 +105,16 @@ final class CycleController {
         redirect(base_url('/index.php?page=cycles&date=' . urlencode($fecha)));
     }
 
-    private static function generatePredictionIfPossible(int $userId, ?int $cycleId): void {
-        $count = CycleModel::countCompleteByUser($userId);
-        if ($count < 2) return; // SP-01 pendiente: usando 2 como mínimo provisional.
-        $avg = CycleModel::averageCycleLength($userId);
-        $latest = CycleModel::latestByUser($userId);
-        if (!$avg || !$latest) return;
-        $avgDays = (int)round($avg);
-        if ($avgDays < 15 || $avgDays > 60) return;
+    /** SP-01 = 1 ciclo; SP-02 = promedio + ovulación 14 días antes del próximo periodo. */
+    public static function generatePrediction(int $userId): ?array {
+        $context = CycleCalculator::forUser($userId);
+        $prediction = CycleCalculator::prediction($context['cycles'], $context['onboarding']);
+        if (!$prediction) {
+            return null;
+        }
 
-        $inicio = new DateTime($latest['fecha_inicio']);
-        $next = (clone $inicio)->modify('+' . $avgDays . ' days');
-        $ovulation = (clone $next)->modify('-14 days');
-        $fertileStart = (clone $ovulation)->modify('-3 days');
-        $fertileEnd = (clone $ovulation)->modify('+1 day');
-
-        PredictionModel::create($userId, $cycleId, [
-            'fecha_proximo_periodo' => $next->format('Y-m-d'),
-            'fecha_ovulacion' => $ovulation->format('Y-m-d'),
-            'ventana_fertil_inicio' => $fertileStart->format('Y-m-d'),
-            'ventana_fertil_fin' => $fertileEnd->format('Y-m-d'),
-            'metodo' => 'promedio_simple_provisional_sp01_sp02',
-        ]);
+        $latest = CycleCalculator::latestStart($context['cycles']);
+        PredictionModel::create($userId, $latest['id'] ?? null, $prediction);
+        return $prediction;
     }
 }

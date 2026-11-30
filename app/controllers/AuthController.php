@@ -61,14 +61,14 @@ final class AuthController {
             redirect(base_url('/index.php?page=login'));
         }
         Auth::login($user);
-        set_flash('success', 'Sesi?n iniciada correctamente.');
+        set_flash('success', 'Sesión iniciada correctamente.');
         redirect(base_url('/index.php?page=onboarding'));
     }
 
     public static function logout(): void {
         require_post();
         Auth::logout();
-        set_flash('success', 'Sesi?n cerrada.');
+        set_flash('success', 'Sesión cerrada.');
         redirect(base_url('/index.php?page=login'));
     }
 

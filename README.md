@@ -1,8 +1,8 @@
 # CycleSync+
 
-Aplicaci?n web para seguimiento personal del ciclo menstrual.
+Aplicación web para seguimiento personal del ciclo menstrual.
 
-> **Aviso**: CycleSync+ no proporciona diagnóstico médico ni sustituye la valoración de un profesional de salud. Las predicciones son estimaciones aproximadas.
+> **Aviso**: CycleSync+ no proporciona diagnóstico médico ni sustituye la valoración de un profesional de salud. Las predicciones y recomendaciones son estimaciones aproximadas y orientativas, y no constituyen un método anticonceptivo.
 
 ## Stack
 
@@ -13,18 +13,18 @@ Aplicaci?n web para seguimiento personal del ciclo menstrual.
 ## Estructura
 
 - `public/`: document root del servidor web (punto de entrada, assets).
-- `app/`: l?gica PHP (config, controladores, modelos, vistas, helpers).
+- `app/`: lógica PHP (config, controladores, modelos, vistas, helpers).
 - `database/`: migraciones y seeds SQL.
-- `docs/`: SRS y diagramas del proyecto.
+- `docs/`: SRS, diagramas y decisiones cerradas.
 - `scripts/`: scripts de despliegue/utilidades.
 
 ## Requisitos
 
-- PHP 8.1+ con extensi?n `pdo_mysql`
+- PHP 8.1+ con extensión `pdo_mysql`
 - MySQL 8+ / MariaDB compatible
 - Servidor web (Apache/Nginx) con soporte PHP
 
-## Instalaci?n en VPS (recomendado)
+## Instalación en VPS (recomendado)
 
 1. Clonar el repositorio:
    ```bash
@@ -56,22 +56,25 @@ Aplicaci?n web para seguimiento personal del ciclo menstrual.
 
 1. Subir el proyecto a GitHub (sin secretos ni archivos de entorno).
 2. En el VPS: `git pull` para actualizar.
-3. Ejecutar migraciones pendientes si las hay.
-4. Verificar configuraci?n local (`app/config/database.local.php`) y permisos.
+3. Ejecutar migraciones pendientes si las hay (para una BD ya creada, la migración `003_actualizar_recomendaciones_sp03.sql` actualiza las recomendaciones a fuentes oficiales).
+4. Verificar configuración local (`app/config/database.local.php`) y permisos.
 
 ## Estado funcional (MVP)
 
 - Registro/login/logout con sesiones PHP y contraseñas hasheadas.
-- Confirmaci?n de cuenta y recordatorios simulados (registro en tabla `notificaciones`).
+- Confirmación de cuenta y recordatorios simulados (registro en tabla `notificaciones`).
 - Registro de ciclos y síntomas.
 - Diario emocional privado por usuaria.
-- Predicción aproximada del pr?ximo periodo (provisional: requiere >=2 ciclos completos; SP-01/SP-02 pendientes).
-- Recomendaciones generales por fase estimada (contenido pendiente de validación SP-03).
+- Predicción aproximada del próximo periodo desde 1 ciclo con duración conocida (SP-01/SP-02 cerrados).
+- Fases estimadas en calendario y dashboard con duración promedio y ovulación aproximada 14 días antes.
+- Recomendaciones generales por fase con fuentes oficiales (SP-03 cerrado).
+- Eliminación de registros y de cuenta desde "Mi cuenta" (SP-04 cerrado; sin borrado automático).
 
-## Documentaci?n
+## Documentación
 
 - Contexto y convenciones: `claude.md`
 - Registro de actividades/decisiones: `bitacora.md`
+- Decisiones SP-01 a SP-04: `docs/DECISIONES.md`
 - Requisitos: `docs/SRS entregable cycleSync.docx`
 
 ## Licencia

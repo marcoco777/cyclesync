@@ -21,6 +21,7 @@ $flashes = get_flash();
           <a href="<?= e(base_url('/index.php?page=diary')) ?>">Diario</a>
           <a href="<?= e(base_url('/index.php?page=recommendations')) ?>">Recomendaciones</a>
           <a href="<?= e(base_url('/index.php?page=notifications')) ?>">Notificaciones</a>
+          <a href="<?= e(base_url('/index.php?page=account')) ?>">Mi cuenta</a>
           <form method="post" action="<?= e(base_url('/index.php?action=logout')) ?>" class="inline-form">
             <?= csrf_field() ?>
             <button type="submit" class="link-btn">Salir</button>

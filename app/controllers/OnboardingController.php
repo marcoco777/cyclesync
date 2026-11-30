@@ -52,6 +52,9 @@ final class OnboardingController {
             ]);
         }
 
+        // SP-01: con el ciclo inicial ya es posible mostrar una predicción aproximada.
+        CycleController::generatePrediction($userId);
+
         // Notifications preference (RF-09) and simulated email (diagram note 2)
         $user = UserModel::findById($userId);
         if ($user) {
@@ -68,7 +71,7 @@ final class OnboardingController {
             ]);
         }
 
-        $msg = 'Formulario inicial guardado. Se gener? tu plan inicial.';
+        $msg = 'Formulario inicial guardado. Se generó tu plan inicial.';
         if ($irregular) $msg .= ' El ciclo fue marcado como irregular (fuera de 18-45 días).';
         if ($activarNotif === 1) $msg .= ' Recordatorios activados (simulados).';
         set_flash('success', $msg);

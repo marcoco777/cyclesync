@@ -55,6 +55,18 @@ function csrf_field(): string {
     return '<input type="hidden" name="_csrf" value="' . e(csrf_token()) . '">';
 }
 
+/** Muestra una fuente oficial como enlace cuando es una URL; si no, como texto. */
+function source_link(?string $source): string {
+    $source = trim((string)$source);
+    if ($source === '') {
+        return '';
+    }
+    if (filter_var($source, FILTER_VALIDATE_URL)) {
+        return '<p><small><a href="' . e($source) . '" target="_blank" rel="noopener noreferrer">Fuente oficial</a></small></p>';
+    }
+    return '<p><small class="muted">' . e($source) . '</small></p>';
+}
+
 function verify_csrf(): void {
     $token = $_POST['_csrf'] ?? '';
     if (!is_string($token) || !hash_equals($_SESSION['csrf_token'] ?? '', $token)) {

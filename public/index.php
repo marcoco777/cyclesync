@@ -17,6 +17,8 @@ try {
             case 'diary.store': DiaryController::store(); break;
             case 'notifications.toggle': NotificationController::toggle(); break;
             case 'onboarding.store': OnboardingController::store(); break;
+            case 'account.delete-data': AccountController::deleteData(); break;
+            case 'account.delete-account': AccountController::deleteAccount(); break;
             default:
                 http_response_code(404);
                 echo 'Acción no encontrada';
@@ -57,6 +59,9 @@ try {
             break;
         case 'onboarding':
             OnboardingController::show();
+            break;
+        case 'account':
+            AccountController::show();
             break;
         default:
             http_response_code(404);

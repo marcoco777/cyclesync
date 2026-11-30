@@ -3,9 +3,13 @@
     <h2>Resumen</h2>
     <p><strong>Usuaria:</strong> <?= e(Auth::user()['nombre'] ?? '') ?></p>
     <p><strong>Fase estimada:</strong> <?= e($phase ?? 'Sin datos suficientes') ?></p>
+    <?php if ($phaseInfo): ?>
+      <p class="muted"><?= e($phaseInfo['explicacion']) ?></p>
+      <p><small><a href="<?= e($phaseInfo['url']) ?>" target="_blank" rel="noopener noreferrer">Fuente: <?= e($phaseInfo['fuente']) ?></a></small></p>
+    <?php endif; ?>
     <?php if ($latestCycle): ?>
       <p><strong>Último ciclo:</strong> <?= e($latestCycle['fecha_inicio']) ?> <?= $latestCycle['fecha_fin'] ? 'a ' . e($latestCycle['fecha_fin']) : '(sin fin registrado)' ?></p>
-      <p><strong>Irregular:</strong> <?= ((int)$latestCycle['es_irregular'] === 1) ? 'S?' : 'No' ?></p>
+      <p><strong>Irregular:</strong> <?= ((int)$latestCycle['es_irregular'] === 1) ? 'Sí' : 'No' ?></p>
     <?php else: ?>
       <p>Aún no has registrado ciclos.</p>
     <?php endif; ?>
@@ -16,9 +20,10 @@
       <p><strong>Próximo periodo (aprox.):</strong> <?= e($prediction['fecha_proximo_periodo']) ?></p>
       <p><strong>Ovulación estimada:</strong> <?= e($prediction['fecha_ovulacion'] ?? 'N/D') ?></p>
       <p><strong>Ventana fértil:</strong> <?= e($prediction['ventana_fertil_inicio'] ?? 'N/D') ?> - <?= e($prediction['ventana_fertil_fin'] ?? 'N/D') ?></p>
-      <p class="muted">Estimación aproximada; no constituye diagnóstico médico.</p>
+      <p class="muted">Estimación aproximada; no constituye diagnóstico médico ni método anticonceptivo. Método: promedio de ciclos registrados y ovulación 14 días antes del próximo periodo.</p>
+      <?php if (($predictionSource ?? null) === 'calculada'): ?><p><small class="muted">Predicción calculada en tiempo real; se guardará con tu próximo registro.</small></p><?php endif; ?>
     <?php else: ?>
-      <p>Se requiere al menos 2 ciclos completos para mostrar una predicción (provisional SP-01).</p>
+      <p>Necesitamos la duración de tu ciclo. Regístrala al crear un ciclo o completa el formulario inicial para ver la predicción aproximada.</p>
     <?php endif; ?>
   </article>
 </section>

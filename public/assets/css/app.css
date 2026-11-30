@@ -18,6 +18,7 @@ label{display:grid;gap:6px;font-size:.95rem}
 input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:10px;font:inherit}
 .btn{display:inline-block;background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:10px;text-decoration:none;cursor:pointer;font-weight:600}
 .btn:hover{background:var(--primary-dark)} .btn-secondary{background:#ece3f8;color:var(--primary-dark)}
+.btn-danger{background:var(--danger)} .btn-danger:hover{background:#8f1d17}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .alert{padding:12px 14px;border-radius:10px;margin-bottom:12px}.alert-error{background:#fdecea;color:var(--danger)} .alert-success{background:#e8f5ec;color:var(--success)}
 .muted{color:var(--muted)} .footer{padding:0 0 24px;color:var(--muted)}

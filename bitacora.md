@@ -311,3 +311,36 @@ Registro de progreso, decisiones y estado actual del proyecto.
 ### Pendiente
 
 - Cerrar decisiones SP-01 a SP-04 cuando se requiera lógica avanzada de predicción/fases/recomendaciones/retención.
+
+## Actualización - 2026-11-30 (cierre de SP-01 a SP-04)
+
+### Decisiones tomadas con la interesada
+
+- [x] **SP-01**: predicción desde 1 ciclo con duración conocida (antes: 2 ciclos provisionales).
+- [x] **SP-02**: promedio de duraciones registradas + ovulación estimada 14 días antes del próximo periodo; fases por día del ciclo y rango menstrual registrado prioritario.
+- [x] **SP-03**: fuentes oficiales verificadas (OMS, CDC, MinSalud Colombia) en explicaciones de fase y recomendaciones.
+- [x] **SP-04**: registros mientras la cuenta esté activa; borrado manual de registros o de cuenta, sin borrado automático.
+
+### Archivos modificados/creados
+
+- [x] Nuevo `docs/DECISIONES.md` con el detalle de las cuatro decisiones, fuentes y verificación en VPS.
+- [x] Nuevo `app/helpers/CycleCalculator.php`: duración promedio, predicción, fase por fecha y mapa de fases del mes; `forUser()` usa el formulario inicial como ciclo de referencia si no hay ciclos.
+- [x] Nuevo `app/helpers/PhaseInfo.php`: explicaciones y enlaces a fuentes oficiales.
+- [x] `CycleController`: predicción con 1 ciclo y registro automático; `index()` pasa el mapa de fases al calendario.
+- [x] `OnboardingController`: genera predicción al guardar el formulario inicial; corregido texto "Se generó".
+- [x] `DashboardController` y `RecommendationController`: usan `CycleCalculator` + `PhaseInfo`; el dashboard calcula la predicción en lectura si aún no está guardada.
+- [x] `app/models/AccountModel.php` y `app/controllers/AccountController.php`: borrado de registros y de cuenta con consultas preparadas.
+- [x] Nueva vista `app/views/account/index.php`, ruta `page=account`, acciones `account.delete-data` y `account.delete-account`, enlace "Mi cuenta" en la navegación y estilo `.btn-danger`.
+- [x] `helpers.php`: nueva función `source_link()` para mostrar fuentes como enlace seguro.
+- [x] Vistas de dashboard, recomendaciones y calendario: explicaciones con fuente, aviso de no anticonceptivo, fin de textos "pendiente SP-02/SP-03" y fase calculada en servidor.
+- [x] `public/assets/js/app.js`: el calendario consume `data-phases` calculado por PHP (misma lógica que predicciones).
+- [x] `database/seeds/001_seed_recomendaciones.sql` (ahora idempotente) y nueva migración `003_actualizar_recomendaciones_sp03.sql` para la BD existente.
+- [x] `README.md` y `claude.md` actualizados; corregidos caracteres `?` por acentos en README y mensajes de sesión.
+
+### Resultado / validación
+
+- [x] Fuentes oficiales verificadas por HTTP (WHO, CDC; MinSalud localizado en el dominio oficial).
+- [x] `php -l` OK en los 18 archivos PHP modificados/creados (PHP local encontrado en `C:\xampp\php\php.exe`).
+- [x] Prueba unitaria rápida de `CycleCalculator`: con inicio 2026-11-01 y ciclo de 30 días dio próximo periodo 2026-12-01, ovulación 2026-11-17, ventana 2026-11-14..2026-11-18 y fases coherentes (Menstrual/Folicular/Ovulación/Lútea). Se corrigió un desfase de 1 día en el día de ovulación del calendario.
+- [ ] Falta ejecutar en el VPS la migración 003 y comprobar interfaz: predicción con 1 ciclo, colores de fase, fuentes y borrado de datos.
+

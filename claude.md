@@ -51,7 +51,7 @@ Usar estos artefactos como referencia principal:
 |---|---|---|---|
 | RF-01 | Must | Registrar inicio/fin de menstruación, duración y síntomas físicos. | Al guardar fechas, calendario muestra días y duración; se pueden añadir síntomas por fecha. |
 | RF-02 | Must | Visualizar ciclo en calendario interactivo. | Al seleccionar mes, muestra días menstruales y permite abrir detalle del día. |
-| RF-03 | Must | Predicción aproximada del próximo periodo. | Con >= 2 ciclos completos, muestra fecha estimada claramente marcada como aproximada. |
+| RF-03 | Must | Predicción aproximada del próximo periodo. | Criterio SRS original: >= 2 ciclos completos. **SP-01 cerrado**: se muestra desde 1 ciclo con duración conocida, marcada como aproximada. |
 | RF-04 | Must | Diario emocional privado por fecha. | Entradas guardadas/consultables por fecha; otra cuenta no puede verlas. |
 | RF-05 | Should | Detectar patrones entre síntomas, emociones y fases estimadas. | Con registros suficientes, muestra al menos un patrón asociado a fechas. |
 | RF-06 | Must | Identificar y mostrar fase estimada del ciclo. | Para fecha cubierta por ciclo registrado, muestra fase estimada y explicación. |
@@ -93,7 +93,7 @@ Relaciones clave observadas: Usuaria 1..* Ciclo, Ciclo 1..* Fase, Ciclo 1..* Sin
 - Opción de activar notificaciones; si activa, enviar recordatorios por correo.
 - Generar pronóstico y mostrar resumen/recomendaciones.
 
-## 9. Restricciones, supuestos y decisiones pendientes
+## 9. Restricciones, supuestos y decisiones SRS
 
 ### Restricciones/supuestos SRS
 
@@ -104,12 +104,14 @@ Relaciones clave observadas: Usuaria 1..* Ciclo, Ciclo 1..* Fase, Ciclo 1..* Sin
 - Cuenta creada con correo válido; usuaria mantiene correo actualizado.
 - Recomendaciones basadas en datos ingresados; orientación general de bienestar.
 
-### Decisiones pendientes (SRS)
+### Decisiones SRS cerradas (2026-11-30)
 
-- **SP-01**: ¿Cuántos ciclos completos se requieren antes de mostrar predicción? Afecta RF-03, RF-05.
-- **SP-02**: ¿Qué método se usará para estimar fases y fecha del próximo periodo? Afecta RF-03, RF-06.
-- **SP-03**: ¿Qué contenido/fuente se usará para explicar fases y elaborar recomendaciones? Afecta RF-06, RF-07.
-- **SP-04**: ¿Durante cuánto tiempo se conservarán registros y cómo podrá la usuaria eliminarlos? Afecta RF-04, RNF-02, RNF-05.
+Detalle y fuentes en `docs/DECISIONES.md`.
+
+- **SP-01 (cerrada)**: predicción desde **1 ciclo** con duración conocida. Afecta RF-03, RF-05.
+- **SP-02 (cerrada)**: duración promedio + ovulación estimada 14 días antes del próximo periodo; fases por día del ciclo. Afecta RF-03, RF-06.
+- **SP-03 (cerrada)**: textos propios con fuentes oficiales citadas (OMS, CDC, MinSalud Colombia). Afecta RF-06, RF-07.
+- **SP-04 (cerrada)**: registros mientras la cuenta esté activa; la usuaria puede borrar registros o su cuenta desde "Mi cuenta". Sin borrado automático. Afecta RF-04, RNF-02, RNF-05.
 
 ## 10. Stack técnico definido
 
@@ -174,7 +176,7 @@ CycleSync/
 ## 13. Pendientes para completar este archivo
 
 - Extraer detalles visuales de diagramas de secuencia, estados, despliegue y casos de uso (revisión manual o conversión a formato legible).
-- Cerrar decisiones SP-01 a SP-04 con interesados.
-- Definir política de privacidad, retención/eliminación de datos y manejo de consentimiento.
+- [x] Cerrar decisiones SP-01 a SP-04 con interesados (ver `docs/DECISIONES.md`).
+- Definir política de privacidad y manejo de consentimiento (retención/eliminación ya definida en SP-04).
 - Definir convenciones PHP/JS/CSS (nombres, formato, estructura de respuestas API).
 - Definir comandos de despliegue y checklist de verificación en VPS.
