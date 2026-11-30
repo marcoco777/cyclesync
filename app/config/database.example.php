@@ -5,8 +5,8 @@
 return [
     'host' => '127.0.0.1',
     'port' => 3306,
-    'database' => 'cyclesyncBD',
-    'username' => 'cyclesync_userBD',
+    'database' => 'cyclesync',
+    'username' => 'cyclesync_user',
     'password' => 'CAMBIAR_PASSWORD',
     'charset' => 'utf8mb4',
 ];
