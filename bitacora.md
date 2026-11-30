@@ -297,9 +297,17 @@ Registro de progreso, decisiones y estado actual del proyecto.
 ### Actividades realizadas
 
 - [x] `demo_mode` cambiado a `false` en `app/config/app.php`.
-- [x] Configuración/SQL actualizados a `cyclesyncBD` y `cyclesync_userBD` en `database.example.php`, migraciones, seed y `README.md`.
-- [x] Pendiente en VPS: crear BD/usuario con esos nombres, ejecutar migraciones/seed, crear `database.local.php`, y hacer `git pull`.
+- [x] Temporalmente se probaron nombres `cyclesyncBD`/`cyclesync_userBD`; luego el usuario indicó volver a los nombres originales.
+- [x] Nombres finales confirmados: `cyclesync` / `cyclesync_user` en `database.example.php`, migraciones, seed y `README.md`.
+- [x] Usuario creó BD/usuario en VPS, ejecutó tablas y seed, creó `database.local.php` con su contraseña y confirmó que **la app guarda información**.
+- [x] Se detectó reinserción accidental del seed; se indicó limpiar recomendaciones globales duplicadas y volver a cargar el seed una sola vez.
 
 ### Estado actual
 
-- Repo listo para usar MySQL real con nombres `cyclesyncBD` / `cyclesync_userBD`.
+- App funcionando en VPS con MySQL real, sin modo demo.
+- Persistencia verificada por el usuario.
+- Contraseña real solo en `app/config/database.local.php` del VPS (ignorado por Git).
+
+### Pendiente
+
+- Cerrar decisiones SP-01 a SP-04 cuando se requiera lógica avanzada de predicción/fases/recomendaciones/retención.
