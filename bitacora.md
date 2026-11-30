@@ -292,6 +292,14 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Verificado que `app.js` ya contiene `Mié` y `Sáb` en UTF-8; si el navegador muestra mal, es caché.
 - [x] `php -l` OK en vistas/controladores modificados.
 
+## Actualización - 2026-11-29 (configuración BD y salida de demo)
+
+### Actividades realizadas
+
+- [x] `demo_mode` cambiado a `false` en `app/config/app.php`.
+- [x] Configuración/SQL actualizados a `cyclesyncBD` y `cyclesync_userBD` en `database.example.php`, migraciones, seed y `README.md`.
+- [x] Pendiente en VPS: crear BD/usuario con esos nombres, ejecutar migraciones/seed, crear `database.local.php`, y hacer `git pull`.
+
 ### Estado actual
 
-- Cambios listos para commit/push. En VPS: `git pull`, recargar Apache, y forzar recarga del navegador (`Ctrl+F5`) para refrescar JS/CSS cacheados.
+- Repo listo para usar MySQL real con nombres `cyclesyncBD` / `cyclesync_userBD`.
