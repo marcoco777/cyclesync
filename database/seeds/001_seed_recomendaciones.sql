@@ -1,4 +1,4 @@
-USE cyclesync;
+USE cyclesyncBD;
 
 INSERT INTO recomendaciones (usuaria_id, ciclo_id, fase_objetivo, categoria, contenido, fuente) VALUES
 (NULL, NULL, 'Menstrual', 'Autocuidado', 'Descansa lo necesario, mantente hidratada y prioriza actividades suaves si tienes molestias.', 'Contenido educativo general - pendiente validación SP-03'),

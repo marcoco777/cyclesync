@@ -33,16 +33,16 @@ Aplicaci?n web para seguimiento personal del ciclo menstrual.
    ```
 2. Crear base de datos y usuario MySQL:
    ```sql
-   CREATE DATABASE IF NOT EXISTS cyclesync CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   CREATE USER IF NOT EXISTS 'cyclesync_user'@'localhost' IDENTIFIED BY 'TU_PASSWORD_SEGURA';
-   GRANT ALL PRIVILEGES ON cyclesync.* TO 'cyclesync_user'@'localhost';
+   CREATE DATABASE IF NOT EXISTS cyclesyncBD CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER IF NOT EXISTS 'cyclesync_userBD'@'localhost' IDENTIFIED BY 'TU_PASSWORD_SEGURA';
+   GRANT ALL PRIVILEGES ON cyclesyncBD.* TO 'cyclesync_userBD'@'localhost';
    FLUSH PRIVILEGES;
    ```
 3. Ejecutar migraciones y seed:
    ```bash
    mysql -u root -p < database/migrations/001_create_database.sql
-   mysql -u root -p < database/migrations/002_create_tables.sql
-   mysql -u root -p < database/seeds/001_seed_recomendaciones.sql
+   mysql -u cyclesync_userBD -p cyclesyncBD < database/migrations/002_create_tables.sql
+   mysql -u cyclesync_userBD -p cyclesyncBD < database/seeds/001_seed_recomendaciones.sql
    ```
 4. Configurar credenciales:
    ```bash

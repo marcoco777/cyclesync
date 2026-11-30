@@ -1,7 +1,7 @@
 -- CycleSync+ - esquema base
 -- Basado en SRS y diagrama de clases. Revisar SP-01..SP-04 antes de lógica avanzada.
 
-USE cyclesync;
+USE cyclesyncBD;
 
 CREATE TABLE IF NOT EXISTS usuarias (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
