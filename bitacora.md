@@ -342,5 +342,6 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Fuentes oficiales verificadas por HTTP (WHO, CDC; MinSalud localizado en el dominio oficial).
 - [x] `php -l` OK en los 18 archivos PHP modificados/creados (PHP local encontrado en `C:\xampp\php\php.exe`).
 - [x] Prueba unitaria rápida de `CycleCalculator`: con inicio 2026-11-01 y ciclo de 30 días dio próximo periodo 2026-12-01, ovulación 2026-11-17, ventana 2026-11-14..2026-11-18 y fases coherentes (Menstrual/Folicular/Ovulación/Lútea). Se corrigió un desfase de 1 día en el día de ovulación del calendario.
+- [x] Commit y push a `origin/main`: `f293b99` ("Cerrar SP-01 a SP-04...").
 - [ ] Falta ejecutar en el VPS la migración 003 y comprobar interfaz: predicción con 1 ciclo, colores de fase, fuentes y borrado de datos.
 
