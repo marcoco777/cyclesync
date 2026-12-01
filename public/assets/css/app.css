@@ -20,6 +20,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccc;border-
 .btn:hover{background:var(--primary-dark)} .btn-secondary{background:#ece3f8;color:var(--primary-dark)}
 .btn-danger{background:var(--danger)} .btn-danger:hover{background:#8f1d17}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#calendar-section{scroll-margin-top:90px}
 .calendar-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .calendar-title{margin:0;font-size:1.3rem;text-align:center;flex:1}
 .btn-sm{padding:6px 10px;font-size:.9rem}

@@ -43,11 +43,11 @@
   </table></div>
   <?php else: ?><p class="muted">No hay ciclos registrados.</p><?php endif; ?>
 </section>
-<section class="card">
+<section class="card" id="calendar-section">
   <div class="calendar-header">
-    <a class="btn btn-secondary btn-sm" href="<?= e(base_url('/index.php?page=cycles&month=' . urlencode($prevMonth))) ?>">&larr; Mes anterior</a>
+    <a class="btn btn-secondary btn-sm" href="<?= e(base_url('/index.php?page=cycles&month=' . urlencode($prevMonth) . '#calendar-section')) ?>">&larr; Mes anterior</a>
     <h2 class="calendar-title">Calendario del ciclo (<?= e($calendarLabel) ?>)</h2>
-    <a class="btn btn-secondary btn-sm" href="<?= e(base_url('/index.php?page=cycles&month=' . urlencode($nextMonth))) ?>">Mes siguiente &rarr;</a>
+    <a class="btn btn-secondary btn-sm" href="<?= e(base_url('/index.php?page=cycles&month=' . urlencode($nextMonth) . '#calendar-section')) ?>">Mes siguiente &rarr;</a>
   </div>
   <div id="calendar"
        data-phases='<?= e(json_encode($phaseMap, JSON_UNESCAPED_UNICODE)) ?>'
