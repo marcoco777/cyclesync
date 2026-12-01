@@ -369,3 +369,13 @@ Registro de progreso, decisiones y estado actual del proyecto.
 
 - [x] `git status` verificado antes del commit.
 - [ ] Pendiente verificación visual en VPS tras `git pull` y recarga forzada (Ctrl+F5) por caché de CSS.
+
+## Actualización - 2026-12-01 (reversión paleta)
+
+### Actividades realizadas
+
+- [x] `public/assets/css/app.css`: se restauró la paleta de colores original (morado/violeta) previa al cambio a rosa.
+
+### Resultado / validación
+
+- [x] Pendiente `git pull` en VPS y recarga forzada (Ctrl+F5) para descartar caché de CSS.
