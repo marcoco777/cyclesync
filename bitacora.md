@@ -357,3 +357,15 @@ Registro de progreso, decisiones y estado actual del proyecto.
 
 - [x] `php -l` OK en `app/views/cycles/index.php`.
 - [x] Pendiente verificación visual en VPS tras copiar archivos o hacer `git pull` y recarga forzada (Ctrl+F5) por caché de JS/CSS.
+
+## Actualización - 2026-12-01 (paleta rosa)
+
+### Actividades realizadas
+
+- [x] `public/assets/css/app.css`: se actualizó la paleta completa a tonos rosas (variables CSS, botones, alertas, bordes, foco de inputs y colores de fases del calendario/leyenda).
+- [x] Se mantuvo el rojo de `btn-danger` dentro de la gama rosa/rojo para acciones destructivas.
+
+### Resultado / validación
+
+- [x] `git status` verificado antes del commit.
+- [ ] Pendiente verificación visual en VPS tras `git pull` y recarga forzada (Ctrl+F5) por caché de CSS.
