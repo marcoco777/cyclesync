@@ -1,7 +1,7 @@
 <section class="grid-2">
   <article class="card">
     <h2>Registrar ciclo</h2>
-    <form method="post" action="<?= e(base_url('/index.php?action=cycle.store')) ?>" class="form">
+    <form method="post" action="<?= e(base_url('/index.php?action=cycle.store')) ?>" class="form" data-draft="cycle">
       <?= csrf_field() ?>
       <label>Fecha inicio menstruación<input type="date" name="fecha_inicio" required></label>
       <label>Fecha fin menstruación<input type="date" name="fecha_fin"></label>
@@ -14,7 +14,7 @@
   </article>
   <article class="card">
     <h2>Registrar síntoma por fecha</h2>
-    <form method="post" action="<?= e(base_url('/index.php?action=symptom.store')) ?>" class="form">
+    <form method="post" action="<?= e(base_url('/index.php?action=symptom.store')) ?>" class="form" id="symptom-form" data-draft="symptom">
       <?= csrf_field() ?>
       <label>Fecha<input type="date" name="fecha" required value="<?= e((string)($_GET['date'] ?? date('Y-m-d'))) ?>"></label>
       <label>Tipo de síntoma<input type="text" name="tipo_sintoma" required></label>

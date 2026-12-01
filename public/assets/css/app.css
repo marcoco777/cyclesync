@@ -3,7 +3,7 @@
 .container{width:min(1100px,calc(100% - 32px));margin:0 auto}
 .topbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
 .nav-wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 0}
-.brand{font-weight:700;color:var(--primary);text-decoration:none;font-size:1.25rem}
+.brand{font-weight:700;color:#e91e8c;text-decoration:none;font-size:1.25rem}
 .nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .nav a,.link-btn{color:var(--text);text-decoration:none;background:none;border:none;padding:6px 8px;cursor:pointer;font:inherit}
 .nav a:hover,.link-btn:hover{color:var(--primary)}

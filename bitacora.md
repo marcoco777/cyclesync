@@ -345,3 +345,15 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Commit y push a `origin/main`: `f293b99` ("Cerrar SP-01 a SP-04...").
 - [ ] Falta ejecutar en el VPS la migración 003 y comprobar interfaz: predicción con 1 ciclo, colores de fase, fuentes y borrado de datos.
 
+## Actualización - 2026-12-01 (borrador formularios y color brand)
+
+### Actividades realizadas
+
+- [x] `app/views/cycles/index.php`: se agregaron `data-draft="cycle"` y `data-draft="symptom"` para preservar el contenido de cada formulario al guardar el otro.
+- [x] `public/assets/js/app.js`: se añadió persistencia de borradores en `localStorage` por formulario (`input/change` guarda; `submit` limpia la clave del formulario enviado). El calendario se mantiene igual.
+- [x] `public/assets/css/app.css`: el color del brand `CycleSync+` en la barra superior se cambió a rosa (`#e91e8c`).
+
+### Resultado / validación
+
+- [x] `php -l` OK en `app/views/cycles/index.php`.
+- [x] Pendiente verificación visual en VPS tras copiar archivos o hacer `git pull` y recarga forzada (Ctrl+F5) por caché de JS/CSS.
