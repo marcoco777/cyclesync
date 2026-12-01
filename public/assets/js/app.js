@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try { phases = JSON.parse(cal.dataset.phases || '{}'); } catch { phases = {}; }
 
     const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    const year = parseInt(cal.dataset.year || String(now.getFullYear()), 10);
+    const month = parseInt(cal.dataset.month || String(now.getMonth() + 1), 10) - 1; // JS: 0-based
     const first = new Date(year, month, 1);
     const last = new Date(year, month + 1, 0);
     const heads = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];

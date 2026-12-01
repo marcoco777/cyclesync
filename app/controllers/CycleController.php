@@ -10,14 +10,36 @@ final class CycleController {
         $onboarding = $context['onboarding'];
         $symptoms = SymptomModel::recentByUser($userId);
         $prediction = PredictionModel::latestByUser($userId);
+
         $today = new DateTimeImmutable('today');
-        $phaseMap = CycleCalculator::phaseMap($cycles, $onboarding, (int)$today->format('Y'), (int)$today->format('n'));
+        $monthParam = trim((string)($_GET['month'] ?? ''));
+        $calendarDate = $today->modify('first day of this month');
+        if (preg_match('/^\d{4}-\d{2}$/', $monthParam) === 1) {
+            $parsed = DateTimeImmutable::createFromFormat('Y-m-d', $monthParam . '-01');
+            $errors = DateTimeImmutable::getLastErrors();
+            $warningCount = is_array($errors) ? ($errors['warning_count'] ?? 0) : 0;
+            $errorCount = is_array($errors) ? ($errors['error_count'] ?? 0) : 0;
+            if ($parsed !== false && $warningCount === 0 && $errorCount === 0) {
+                $calendarDate = $parsed->modify('first day of this month');
+            }
+        }
+
+        $year = (int)$calendarDate->format('Y');
+        $month = (int)$calendarDate->format('n');
+        $phaseMap = CycleCalculator::phaseMap($cycles, $onboarding, $year, $month);
+        $monthNames = [1 => 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
         view('cycles/index', [
             'title' => 'Ciclos y calendario',
             'cycles' => $cycles,
             'symptoms' => $symptoms,
             'prediction' => $prediction,
             'phaseMap' => $phaseMap,
+            'calendarYear' => $year,
+            'calendarMonth' => $month,
+            'calendarLabel' => $monthNames[$month] . ' ' . $year,
+            'prevMonth' => $calendarDate->modify('-1 month')->format('Y-m'),
+            'nextMonth' => $calendarDate->modify('+1 month')->format('Y-m'),
         ]);
     }
 

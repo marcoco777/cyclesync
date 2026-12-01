@@ -158,9 +158,14 @@ final class CycleCalculator {
             return null;
         }
 
-        if (!empty($reference['fecha_fin'])) {
-            $end = new DateTimeImmutable((string)$reference['fecha_fin']);
-            if ($target >= $referenceStart && $target <= $end) {
+        // Periodos registrados reales: si la fecha cae en un rango inicio-fin, es Menstrual.
+        foreach ($cycles as $cycle) {
+            if (empty($cycle['fecha_inicio']) || empty($cycle['fecha_fin'])) {
+                continue;
+            }
+            $start = new DateTimeImmutable((string)$cycle['fecha_inicio']);
+            $end = new DateTimeImmutable((string)$cycle['fecha_fin']);
+            if ($target >= $start && $target <= $end) {
                 return 'Menstrual';
             }
         }
@@ -173,6 +178,29 @@ final class CycleCalculator {
         $diff = (int)$referenceStart->diff($target)->days;
         $dayInCycle = ($diff % $length) + 1;
         $periodDays = self::periodLength($cycles);
+
+        // Meses posteriores: marcar como Menstrual solo la ventana estimada del próximo periodo.
+        // Si existe el siguiente ciclo registrado, no inventamos menstruación más allá de ese inicio.
+        $nextStart = $referenceStart->modify('+' . $length . ' days');
+        $hasRecordedNextCycle = false;
+        foreach ($cycles as $cycle) {
+            if (empty($cycle['fecha_inicio'])) {
+                continue;
+            }
+            $start = new DateTimeImmutable((string)$cycle['fecha_inicio']);
+            if ($start > $referenceStart) {
+                $hasRecordedNextCycle = true;
+                break;
+            }
+        }
+        if (!$hasRecordedNextCycle && $target >= $nextStart) {
+            $predictedEnd = $nextStart->modify('+' . ($periodDays - 1) . ' days');
+            if ($target <= $predictedEnd) {
+                return 'Menstrual';
+            }
+            return null;
+        }
+
         // Día 1 = inicio del ciclo; el periodo siguiente cae en el día length+1.
         // 14 días antes de esa fecha => día (length+1-14) = length-13.
         $ovulationDay = max($periodDays + 1, $length - 13);

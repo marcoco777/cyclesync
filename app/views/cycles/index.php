@@ -44,15 +44,22 @@
   <?php else: ?><p class="muted">No hay ciclos registrados.</p><?php endif; ?>
 </section>
 <section class="card">
-  <h2>Calendario del ciclo (mes actual)</h2>
-  <div id="calendar" data-phases='<?= e(json_encode($phaseMap, JSON_UNESCAPED_UNICODE)) ?>'></div>
+  <div class="calendar-header">
+    <a class="btn btn-secondary btn-sm" href="<?= e(base_url('/index.php?page=cycles&month=' . urlencode($prevMonth))) ?>">&larr; Mes anterior</a>
+    <h2 class="calendar-title">Calendario del ciclo (<?= e($calendarLabel) ?>)</h2>
+    <a class="btn btn-secondary btn-sm" href="<?= e(base_url('/index.php?page=cycles&month=' . urlencode($nextMonth))) ?>">Mes siguiente &rarr;</a>
+  </div>
+  <div id="calendar"
+       data-phases='<?= e(json_encode($phaseMap, JSON_UNESCAPED_UNICODE)) ?>'
+       data-year="<?= e((string)$calendarYear) ?>"
+       data-month="<?= e((string)$calendarMonth) ?>"></div>
   <div class="calendar-legend">
     <span class="legend-item"><span class="legend-dot phase-menstrual"></span>Menstrual</span>
     <span class="legend-item"><span class="legend-dot phase-folicular"></span>Folicular</span>
     <span class="legend-item"><span class="legend-dot phase-ovulacion"></span>Ovulación</span>
     <span class="legend-item"><span class="legend-dot phase-lutea"></span>Lútea</span>
   </div>
-  <p class="muted">Fases estimadas con el método definido en SP-02: duración promedio de los ciclos y ovulación aproximada 14 días antes del próximo periodo. La fase menstrual prioriza los días de periodo registrados. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
+  <p class="muted">Puedes navegar meses anteriores y posteriores. En meses anteriores se usan los periodos registrados; en meses posteriores se muestra la estimación del próximo periodo (marcado como menstrual) según SP-02. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
 </section>
 <section class="card">
   <h2>Síntomas recientes</h2>

@@ -379,3 +379,18 @@ Registro de progreso, decisiones y estado actual del proyecto.
 ### Resultado / validación
 
 - [x] Pendiente `git pull` en VPS y recarga forzada (Ctrl+F5) para descartar caché de CSS.
+
+## Actualización - 2026-12-01 (navegación por meses en calendario)
+
+### Actividades realizadas
+
+- [x] `CycleController::index`: acepta `?month=YYYY-MM`, calcula mes anterior/siguiente, etiqueta del mes y `phaseMap` del mes seleccionado.
+- [x] `CycleCalculator::phaseAt`: considera todos los rangos menstruales registrados; en meses posteriores sin ciclo registrado muestra solo la ventana estimada del próximo periodo como Menstrual y no proyecta fases indefinidamente.
+- [x] `app/views/cycles/index.php`: cabecera con botones "Mes anterior/siguiente" y `data-year/data-month` para el calendario.
+- [x] `public/assets/js/app.js`: renderiza el calendario según el mes recibido por dataset.
+- [x] `public/assets/css/app.css`: estilos para cabecera de calendario y botones pequeños.
+
+### Resultado / validación
+
+- [x] `php -l` OK en controlador, helper y vista.
+- [ ] Pendiente verificación visual/funcional en VPS con datos reales (meses anteriores con periodos registrados y posteriores con predicción).
