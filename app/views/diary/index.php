@@ -4,8 +4,15 @@
     <form method="post" action="<?= e(base_url('/index.php?action=diary.store')) ?>" class="form">
       <?= csrf_field() ?>
       <label>Fecha<input type="date" name="fecha" required value="<?= e(date('Y-m-d')) ?>"></label>
-      <label>Estado de ánimo<input type="text" name="estado_animo" required placeholder="Ej. estable, sensible"></label>
-      <label>Emoción<input type="text" name="emocion" required placeholder="Ej. calma, ansiedad"></label>
+      <label>Estado de ánimo
+        <select name="estado_animo" required>
+          <option value="">Selecciona un estado</option>
+          <?php foreach (MoodOptions::all() as $mood): ?>
+            <option value="<?= e($mood) ?>"><?= e($mood) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </label>
+      <label>Emoción<input type="text" name="emocion" required placeholder="Ej. calma, preocupación, entusiasmo"></label>
       <label>Nota<textarea name="nota" rows="4"></textarea></label>
       <button class="btn" type="submit">Guardar entrada</button>
     </form>

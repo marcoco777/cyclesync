@@ -18,6 +18,7 @@ require_once __DIR__ . '/helpers/helpers.php';
 require_once __DIR__ . '/helpers/Database.php';
 require_once __DIR__ . '/helpers/Auth.php';
 require_once __DIR__ . '/helpers/Validator.php';
+require_once __DIR__ . '/helpers/MoodOptions.php';
 require_once __DIR__ . '/helpers/CycleCalculator.php';
 require_once __DIR__ . '/helpers/PhaseInfo.php';
 require_once __DIR__ . '/models/UserModel.php';

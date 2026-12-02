@@ -21,6 +21,7 @@ final class DiaryController {
         $errors = [];
         if (!Validator::date($fecha)) $errors[] = 'La fecha es inválida.';
         if (!Validator::required($estado)) $errors[] = 'El estado de ánimo es obligatorio.';
+        elseif (!MoodOptions::isValid($estado)) $errors[] = 'Selecciona un estado de ánimo de la lista.';
         if (!Validator::required($emocion)) $errors[] = 'La emoción es obligatoria.';
         if ($errors) { foreach($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=diary')); }
 

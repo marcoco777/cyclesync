@@ -434,3 +434,23 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] `php -l` OK en los archivos PHP modificados.
 - [x] Prueba de integración en modo demo: guardar, marcar, desmarcar y quitar el registro.
 - [ ] Pendiente en VPS: ejecutar `004_create_registros_relaciones_sexuales.sql` y verificar con datos reales.
+
+## Actualización - 2026-12-02 (lista de estados de ánimo en el diario)
+
+### Actividades realizadas
+
+- [x] Se revisaron clasificaciones de emociones básicas (Ekman) y la rueda de Plutchik para definir una lista breve de estados de ánimo cotidianos, adaptada al seguimiento del ciclo. No es un instrumento clínico.
+- [x] Nuevo `app/helpers/MoodOptions.php` con 12 estados: Agradecida, Alegre, Ansiosa, Cansada, Con niebla mental, Enojada, Irritable, Motivada, Neutral, Sensible, Tranquila y Triste.
+- [x] `app/views/diary/index.php`: el campo de texto "Estado de ánimo" se reemplazó por una lista desplegable obligatoria con opción inicial "Selecciona un estado".
+- [x] `app/controllers/DiaryController.php`: se valida en el servidor que el estado recibido pertenezca a la lista; si no, se muestra un error y no se guarda.
+- [x] `app/bootstrap.php`: se carga el nuevo helper `MoodOptions.php`.
+- [x] Se ajustó el placeholder de "Emoción" para orientar ejemplos más específicos.
+- [x] `README.md`: se documentó que el estado de ánimo se elige desde una lista.
+
+### Resultado / validación
+
+- [x] `php -l` OK en `MoodOptions.php`, `bootstrap.php`, `DiaryController.php` y la vista del diario.
+- [x] Prueba del helper: 12 opciones; acepta `Alegre` y rechaza `alegre` y `estable`.
+- [x] Prueba de renderizado de la vista: 13 etiquetas `<option>` (12 estados + opción inicial), `<select required>` presente y opción "Con niebla mental" visible.
+- [x] No se requiere migración: `entradas_diario.estado_animo` es `VARCHAR(50)` y admite los textos de la lista.
+- [ ] Pendiente en VPS: `git pull` y recarga forzada (Ctrl+F5); las entradas antiguas con texto libre se siguen mostrando sin cambios.
