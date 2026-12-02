@@ -454,3 +454,26 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Prueba de renderizado de la vista: 13 etiquetas `<option>` (12 estados + opción inicial), `<select required>` presente y opción "Con niebla mental" visible.
 - [x] No se requiere migración: `entradas_diario.estado_animo` es `VARCHAR(50)` y admite los textos de la lista.
 - [ ] Pendiente en VPS: `git pull` y recarga forzada (Ctrl+F5); las entradas antiguas con texto libre se siguen mostrando sin cambios.
+
+## Actualización - 2026-12-02 (proyección del ciclo anterior y posterior en el calendario)
+
+### Actividades realizadas
+
+- [x] Se ajustó `CycleCalculator::phaseAt()` para aceptar un modo de proyección usado solo por el calendario.
+- [x] El calendario ahora estima un ciclo completo inmediatamente antes del primer registro y uno inmediatamente después del último, con sus fases Menstrual, Folicular, Ovulación y Lútea.
+- [x] La proyección se limita a esos dos ciclos contiguos para no inventar ciclos indefinidos hacia el pasado o el futuro.
+- [x] `CycleCalculator::phaseMap()` activa la proyección al construir el mapa mensual del calendario.
+- [x] El dashboard y las recomendaciones conservan el cálculo anterior: no se modificó su comportamiento.
+- [x] Se actualizó el texto explicativo del calendario, `README.md` y `docs/DECISIONES.md`.
+
+### Resultado / validación
+
+- [x] `php -l` OK en `CycleCalculator.php` y la vista del calendario.
+- [x] Prueba con un ciclo del 2026-11-01 al 2026-11-05 y duración de 28 días:
+  - Octubre: ciclo anterior desde el 4 (menstrual 4-8, ovulación 18, lútea 19-31); el 1-3 queda fuera.
+  - Noviembre: menstrual 1-5, ovulación 15, lútea 16-28 e inicio del ciclo siguiente el 29.
+  - Diciembre: ciclo siguiente completo hasta el 26; desde el 27 ya no se proyecta.
+  - Enero 2027: sin fases, fuera del ciclo posterior.
+- [x] Prueba con datos equivalentes provenientes solo del formulario inicial: mismo resultado.
+- [x] Prueba de regresión: el dashboard sin proyección sigue devolviendo `null` para una fecha fuera del próximo periodo; un rango menstrual registrado se sigue mostrando aunque no haya duración de ciclo.
+- [ ] Pendiente en VPS: `git pull`, recarga forzada y verificación visual de los meses anterior y posterior con datos reales.

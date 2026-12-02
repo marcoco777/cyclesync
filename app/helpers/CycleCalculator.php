@@ -137,26 +137,15 @@ final class CycleCalculator {
         ];
     }
 
-    /** Fase estimada para una fecha concreta. */
-    public static function phaseAt(string $date, array $cycles, ?array $onboarding = null): ?string {
+    /**
+     * Fase estimada para una fecha concreta.
+     *
+     * $projectAdjacent = true permite estimar un ciclo completo antes del primer
+     * registro y uno después del último. El calendario lo usa para no dejar vacíos
+     * los meses inmediatamente anterior y posterior.
+     */
+    public static function phaseAt(string $date, array $cycles, ?array $onboarding = null, bool $projectAdjacent = false): ?string {
         $target = new DateTimeImmutable($date);
-        $reference = null;
-        $referenceStart = null;
-
-        foreach ($cycles as $cycle) {
-            if (empty($cycle['fecha_inicio'])) {
-                continue;
-            }
-            $start = new DateTimeImmutable((string)$cycle['fecha_inicio']);
-            if ($start <= $target && ($referenceStart === null || $start > $referenceStart)) {
-                $reference = $cycle;
-                $referenceStart = $start;
-            }
-        }
-
-        if (!$reference || !$referenceStart) {
-            return null;
-        }
 
         // Periodos registrados reales: si la fecha cae en un rango inicio-fin, es Menstrual.
         foreach ($cycles as $cycle) {
@@ -175,25 +164,67 @@ final class CycleCalculator {
             return null;
         }
 
+        $starts = [];
+        foreach ($cycles as $cycle) {
+            if (!empty($cycle['fecha_inicio'])) {
+                $starts[] = new DateTimeImmutable((string)$cycle['fecha_inicio']);
+            }
+        }
+        if (!$starts) {
+            return null;
+        }
+        usort($starts, fn(DateTimeImmutable $a, DateTimeImmutable $b) => $a <=> $b);
+
+        $earliestStart = $starts[0];
+        $latestStart = $starts[count($starts) - 1];
+        $referenceStart = null;
+
+        foreach ($starts as $start) {
+            if ($start <= $target) {
+                $referenceStart = $start;
+            }
+        }
+
+        // Antes del primer registro: estimar el ciclo anterior completo.
+        if (!$referenceStart) {
+            if (!$projectAdjacent) {
+                return null;
+            }
+            $previousStart = $earliestStart->modify('-' . $length . ' days');
+            if ($target < $previousStart) {
+                return null;
+            }
+            $dayInCycle = (int)$previousStart->diff($target)->days + 1;
+            return self::phaseForDay($dayInCycle, $length, self::periodLength($cycles));
+        }
+
+        // Después del último registro: estimar el ciclo siguiente completo.
+        if ($projectAdjacent && $referenceStart == $latestStart) {
+            $nextStart = $latestStart->modify('+' . $length . ' days');
+            if ($target >= $nextStart) {
+                if ($target >= $nextStart->modify('+' . $length . ' days')) {
+                    return null;
+                }
+                $dayInCycle = (int)$nextStart->diff($target)->days + 1;
+                return self::phaseForDay($dayInCycle, $length, self::periodLength($cycles));
+            }
+        }
+
         $diff = (int)$referenceStart->diff($target)->days;
         $dayInCycle = ($diff % $length) + 1;
         $periodDays = self::periodLength($cycles);
 
-        // Meses posteriores: marcar como Menstrual solo la ventana estimada del próximo periodo.
-        // Si existe el siguiente ciclo registrado, no inventamos menstruación más allá de ese inicio.
+        // Meses posteriores sin ciclo siguiente registrado: sin proyección adyacente,
+        // solo se marca la ventana estimada del próximo periodo.
         $nextStart = $referenceStart->modify('+' . $length . ' days');
         $hasRecordedNextCycle = false;
-        foreach ($cycles as $cycle) {
-            if (empty($cycle['fecha_inicio'])) {
-                continue;
-            }
-            $start = new DateTimeImmutable((string)$cycle['fecha_inicio']);
+        foreach ($starts as $start) {
             if ($start > $referenceStart) {
                 $hasRecordedNextCycle = true;
                 break;
             }
         }
-        if (!$hasRecordedNextCycle && $target >= $nextStart) {
+        if (!$projectAdjacent && !$hasRecordedNextCycle && $target >= $nextStart) {
             $predictedEnd = $nextStart->modify('+' . ($periodDays - 1) . ' days');
             if ($target <= $predictedEnd) {
                 return 'Menstrual';
@@ -201,6 +232,11 @@ final class CycleCalculator {
             return null;
         }
 
+        return self::phaseForDay($dayInCycle, $length, $periodDays);
+    }
+
+    /** Fase según el día del ciclo (1 = primer día de sangrado). */
+    private static function phaseForDay(int $dayInCycle, int $length, int $periodDays): string {
         // Día 1 = inicio del ciclo; el periodo siguiente cae en el día length+1.
         // 14 días antes de esa fecha => día (length+1-14) = length-13.
         $ovulationDay = max($periodDays + 1, $length - 13);
@@ -218,14 +254,14 @@ final class CycleCalculator {
         return 'Lútea';
     }
 
-    /** Mapa día => fase para el mes indicado, listo para el calendario. */
+    /** Mapa día => fase para el mes indicado, listo para el calendario. Incluye un ciclo estimado antes y después. */
     public static function phaseMap(array $cycles, ?array $onboarding, int $year, int $month): array {
         $daysInMonth = (int)date('t', mktime(0, 0, 0, $month, 1, $year));
         $map = [];
 
         for ($day = 1; $day <= $daysInMonth; $day++) {
             $date = sprintf('%04d-%02d-%02d', $year, $month, $day);
-            $phase = self::phaseAt($date, $cycles, $onboarding);
+            $phase = self::phaseAt($date, $cycles, $onboarding, true);
             if ($phase !== null) {
                 $map[$day] = $phase;
             }

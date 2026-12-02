@@ -61,7 +61,7 @@
     <span class="legend-item"><span class="legend-dot phase-lutea"></span>Lútea</span>
     <span class="legend-item"><span class="legend-dot relaciones-sexuales"></span>Relaciones sexuales</span>
   </div>
-  <p class="muted">Puedes navegar meses anteriores y posteriores. En meses anteriores se usan los periodos registrados; en meses posteriores se muestra la estimación del próximo periodo (marcado como menstrual) según SP-02. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
+  <p class="muted">Puedes navegar meses anteriores y posteriores. Además de tus periodos registrados, el calendario estima el ciclo anterior y el siguiente a partir de la duración promedio: sus días de sangrado y fases usan los mismos colores. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
 </section>
 <section class="card" id="day-detail">
   <h2>Detalle del día</h2>
