@@ -29,12 +29,25 @@ final class CycleController {
         $phaseMap = CycleCalculator::phaseMap($cycles, $onboarding, $year, $month);
         $monthNames = [1 => 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
+        $monthStart = $calendarDate->format('Y-m-d');
+        $monthEnd = $calendarDate->modify('last day of this month')->format('Y-m-d');
+        $relacionesSexualesDates = RelacionesSexualesModel::datesByUser($userId, $monthStart, $monthEnd);
+
+        $selectedDate = trim((string)($_GET['date'] ?? ''));
+        if (!Validator::date($selectedDate)) {
+            $selectedDate = date('Y-m-d');
+        }
+        $relacionesSexualesSelected = RelacionesSexualesModel::has($userId, $selectedDate);
+
         view('cycles/index', [
             'title' => 'Ciclos y calendario',
             'cycles' => $cycles,
             'symptoms' => $symptoms,
             'prediction' => $prediction,
             'phaseMap' => $phaseMap,
+            'relacionesSexualesDates' => $relacionesSexualesDates,
+            'selectedDate' => $selectedDate,
+            'relacionesSexualesSelected' => $relacionesSexualesSelected,
             'calendarYear' => $year,
             'calendarMonth' => $month,
             'calendarLabel' => $monthNames[$month] . ' ' . $year,
@@ -125,6 +138,34 @@ final class CycleController {
         ]);
         set_flash('success', 'Síntoma registrado.');
         redirect(base_url('/index.php?page=cycles&date=' . urlencode($fecha)));
+    }
+
+    public static function saveRelacionesSexuales(): void {
+        Auth::requireAuth();
+        require_post();
+        $userId = Auth::id();
+        $fecha = trim((string)($_POST['fecha'] ?? ''));
+        $hubo = isset($_POST['hubo_relaciones_sexuales']) && $_POST['hubo_relaciones_sexuales'] === '1';
+
+        if (!Validator::date($fecha)) {
+            set_flash('error', 'Fecha inválida para el registro del día.');
+            redirect(base_url('/index.php?page=cycles'));
+        }
+
+        $teniaRegistro = RelacionesSexualesModel::has($userId, $fecha);
+        if ($hubo) {
+            RelacionesSexualesModel::set($userId, $fecha);
+            set_flash('success', 'Registro de relaciones sexuales guardado.');
+        } elseif ($teniaRegistro) {
+            RelacionesSexualesModel::delete($userId, $fecha);
+            set_flash('success', 'Registro de relaciones sexuales eliminado.');
+        } else {
+            set_flash('success', 'El día quedó sin registro de relaciones sexuales.');
+        }
+
+        $month = substr($fecha, 0, 7);
+        $url = '/index.php?page=cycles&date=' . urlencode($fecha) . '&month=' . urlencode($month);
+        redirect(base_url($url . '#day-detail'));
     }
 
     /** SP-01 = 1 ciclo; SP-02 = promedio + ovulación 14 días antes del próximo periodo. */

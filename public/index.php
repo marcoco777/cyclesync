@@ -14,6 +14,7 @@ try {
             case 'logout': AuthController::logout(); break;
             case 'cycle.store': CycleController::store(); break;
             case 'symptom.store': CycleController::storeSymptom(); break;
+            case 'relaciones_sexuales.save': CycleController::saveRelacionesSexuales(); break;
             case 'diary.store': DiaryController::store(); break;
             case 'notifications.toggle': NotificationController::toggle(); break;
             case 'onboarding.store': OnboardingController::store(); break;

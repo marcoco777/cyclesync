@@ -13,6 +13,7 @@ final class AccountModel {
             $keys = [
                 'demo_cycles',
                 'demo_symptoms',
+                'demo_relaciones_sexuales',
                 'demo_diary',
                 'demo_predictions',
                 'demo_notifications',
@@ -28,6 +29,7 @@ final class AccountModel {
         $statements = [
             'DELETE f FROM fases f INNER JOIN ciclos c ON c.id = f.ciclo_id WHERE c.usuaria_id = ?',
             'DELETE FROM sintomas WHERE usuaria_id = ?',
+            'DELETE FROM registros_relaciones_sexuales WHERE usuaria_id = ?',
             'DELETE FROM predicciones WHERE usuaria_id = ?',
             'DELETE FROM recomendaciones WHERE usuaria_id = ?',
             'DELETE FROM notificaciones WHERE usuaria_id = ?',

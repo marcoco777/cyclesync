@@ -394,3 +394,43 @@ Registro de progreso, decisiones y estado actual del proyecto.
 
 - [x] `php -l` OK en controlador, helper y vista.
 - [ ] Pendiente verificación visual/funcional en VPS con datos reales (meses anteriores con periodos registrados y posteriores con predicción).
+
+## Actualización - 2026-12-02 (registro de relaciones sexuales por día en calendario)
+
+### Actividades realizadas
+
+- [x] Nuevo requerimiento de la usuaria: registrar si hubo relaciones sexuales por fecha y hacer visibles esos días en el calendario.
+- [x] `database/migrations/004_create_registros_relaciones_sexuales.sql`: nueva tabla `registros_relaciones_sexuales` con `usuaria_id`, `fecha`, FK a `usuarias` y UNIQUE por usuaria/fecha.
+- [x] `app/models/RelacionesSexualesModel.php`: consulta de fechas por rango, comprobación, alta idempotente y borrado; incluye modo demo.
+- [x] `app/models/AccountModel.php`: el borrado de datos de la cuenta elimina también `registros_relaciones_sexuales`.
+- [x] `app/controllers/CycleController.php`: carga las fechas de relaciones sexuales del mes visible, prepara el detalle del día y agrega `saveRelacionesSexuales()`.
+- [x] `public/index.php`: nueva acción `relaciones_sexuales.save`.
+- [x] `app/views/cycles/index.php`: leyenda "Relaciones sexuales", atributo `data-relaciones-sexuales-dates` y tarjeta "Detalle del día" con fecha y casilla "Hubo relaciones sexuales".
+- [x] `public/assets/js/app.js`: dibuja un punto en las celdas con registro, convierte los días en botones clicables y actualiza la fecha/casilla del detalle al hacer clic.
+- [x] `public/assets/css/app.css`: marcador del día, leyenda, foco visible y `scroll-margin-top` para el detalle del día.
+- [x] `README.md`: se documentó la nueva migración y la funcionalidad en el estado MVP.
+
+### Resultado / validación
+
+- [x] `php -l` OK en modelo, controlador, vista, `AccountModel`, `bootstrap.php` e `index.php` (PHP de XAMPP).
+- [x] Prueba del modelo en modo demo: alta idempotente, aislamiento por usuaria, consulta por rango y borrado.
+- [x] Prueba de `saveRelacionesSexuales()` con stubs: alta, borrado, día sin registro y fecha inválida.
+- [x] Prueba del calendario en navegador: 31 celdas, 2 fechas marcadas, clic en día actualiza fecha y casilla, sin errores de consola.
+- [x] Prueba de integración en modo demo: registro/login, calendario, guardar y quitar relaciones sexuales con `relaciones_sexuales.save`, marcador y leyenda.
+- [x] No se modificó la lógica de fases/predicción (SP-01/SP-02).
+- [ ] Pendiente en VPS: `git pull`, ejecutar `004_create_registros_relaciones_sexuales.sql`, recargar con Ctrl+F5 y probar con datos reales.
+
+## Ajuste - 2026-12-02 (terminología "relaciones sexuales")
+
+### Actividades realizadas
+
+- [x] Se unificó la terminología visible y técnica a "relaciones sexuales" en el módulo de registro diario.
+- [x] Se renombraron la tabla (`registros_relaciones_sexuales`), la migración (`004_create_registros_relaciones_sexuales.sql`), el modelo (`RelacionesSexualesModel`), la acción (`relaciones_sexuales.save`), el método (`saveRelacionesSexuales()`), los atributos `data-*`, las clases CSS y los identificadores del formulario.
+- [x] Se actualizaron los textos de interfaz, `README.md` y esta bitácora.
+- [x] Se mantiene el aislamiento por cuenta y el borrado de estos registros desde "Mi cuenta".
+
+### Resultado / validación
+
+- [x] `php -l` OK en los archivos PHP modificados.
+- [x] Prueba de integración en modo demo: guardar, marcar, desmarcar y quitar el registro.
+- [ ] Pendiente en VPS: ejecutar `004_create_registros_relaciones_sexuales.sql` y verificar con datos reales.

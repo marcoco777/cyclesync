@@ -51,6 +51,7 @@
   </div>
   <div id="calendar"
        data-phases='<?= e(json_encode($phaseMap, JSON_UNESCAPED_UNICODE)) ?>'
+       data-relaciones-sexuales-dates='<?= e(json_encode($relacionesSexualesDates, JSON_UNESCAPED_UNICODE)) ?>'
        data-year="<?= e((string)$calendarYear) ?>"
        data-month="<?= e((string)$calendarMonth) ?>"></div>
   <div class="calendar-legend">
@@ -58,8 +59,19 @@
     <span class="legend-item"><span class="legend-dot phase-folicular"></span>Folicular</span>
     <span class="legend-item"><span class="legend-dot phase-ovulacion"></span>Ovulación</span>
     <span class="legend-item"><span class="legend-dot phase-lutea"></span>Lútea</span>
+    <span class="legend-item"><span class="legend-dot relaciones-sexuales"></span>Relaciones sexuales</span>
   </div>
   <p class="muted">Puedes navegar meses anteriores y posteriores. En meses anteriores se usan los periodos registrados; en meses posteriores se muestra la estimación del próximo periodo (marcado como menstrual) según SP-02. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
+</section>
+<section class="card" id="day-detail">
+  <h2>Detalle del día</h2>
+  <form method="post" action="<?= e(base_url('/index.php?action=relaciones_sexuales.save')) ?>" class="form">
+    <?= csrf_field() ?>
+    <label>Fecha<input type="date" id="day-detail-date" name="fecha" required value="<?= e($selectedDate) ?>"></label>
+    <label class="check"><input type="checkbox" id="day-detail-relaciones-sexuales" name="hubo_relaciones_sexuales" value="1" <?= $relacionesSexualesSelected ? 'checked' : '' ?>> Hubo relaciones sexuales</label>
+    <button class="btn" type="submit">Guardar registro del día</button>
+  </form>
+  <p class="muted">Este registro es privado y solo se muestra en tu cuenta. Haz clic en un día del calendario para cargar la fecha; si marcas la casilla, ese día se mostrará con un punto.</p>
 </section>
 <section class="card">
   <h2>Síntomas recientes</h2>

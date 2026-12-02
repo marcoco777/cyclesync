@@ -56,7 +56,7 @@ Aplicación web para seguimiento personal del ciclo menstrual.
 
 1. Subir el proyecto a GitHub (sin secretos ni archivos de entorno).
 2. En el VPS: `git pull` para actualizar.
-3. Ejecutar migraciones pendientes si las hay (para una BD ya creada, la migración `003_actualizar_recomendaciones_sp03.sql` actualiza las recomendaciones a fuentes oficiales).
+3. Ejecutar migraciones pendientes si las hay (para una BD ya creada, la migración `003_actualizar_recomendaciones_sp03.sql` actualiza las recomendaciones a fuentes oficiales y `004_create_registros_relaciones_sexuales.sql` crea el registro diario de relaciones sexuales).
 4. Verificar configuración local (`app/config/database.local.php`) y permisos.
 
 ## Estado funcional (MVP)
@@ -64,6 +64,7 @@ Aplicación web para seguimiento personal del ciclo menstrual.
 - Registro/login/logout con sesiones PHP y contraseñas hasheadas.
 - Confirmación de cuenta y recordatorios simulados (registro en tabla `notificaciones`).
 - Registro de ciclos y síntomas.
+- Registro privado de relaciones sexuales por día, visible en el calendario.
 - Diario emocional privado por usuaria.
 - Predicción aproximada del próximo periodo desde 1 ciclo con duración conocida (SP-01/SP-02 cerrados).
 - Fases estimadas en calendario y dashboard con duración promedio y ovulación aproximada 14 días antes.

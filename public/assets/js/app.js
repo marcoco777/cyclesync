@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (cal) {
     let phases = {};
     try { phases = JSON.parse(cal.dataset.phases || '{}'); } catch { phases = {}; }
+    let relacionesSexualesDates = [];
+    try { relacionesSexualesDates = JSON.parse(cal.dataset.relacionesSexualesDates || '[]'); } catch { relacionesSexualesDates = []; }
+    const relacionesSexualesSet = new Set(relacionesSexualesDates);
 
     const now = new Date();
     const year = parseInt(cal.dataset.year || String(now.getFullYear()), 10);
@@ -28,11 +31,29 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let day = 1; day <= last.getDate(); day++) {
       const phase = phases[String(day)] || phases[day] || '';
       const cssClass = classForPhase[phase] || '';
-      const title = phase ? ` title="${phase}"` : '';
-      html += `<div class="cal-day ${cssClass}"${title}>${day}</div>`;
+      const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const hasRelacionesSexuales = relacionesSexualesSet.has(dateKey);
+      const classes = ['cal-day', cssClass, hasRelacionesSexuales ? 'has-relaciones-sexuales' : ''].filter(Boolean).join(' ');
+      const titles = [];
+      if (phase) titles.push(phase);
+      if (hasRelacionesSexuales) titles.push('Hubo relaciones sexuales');
+      const title = titles.length ? ` title="${titles.join(' · ')}"` : '';
+      html += `<button type="button" class="${classes}" data-date="${dateKey}"${title}>${day}</button>`;
     }
     html += '</div>';
     cal.innerHTML = html;
+
+    const detail = document.getElementById('day-detail');
+    const detailDate = document.getElementById('day-detail-date');
+    const detailRelacionesSexuales = document.getElementById('day-detail-relaciones-sexuales');
+    cal.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const cell = event.target.closest('.cal-day[data-date]');
+      if (!cell || !detail || !detailDate) return;
+      detailDate.value = cell.dataset.date;
+      if (detailRelacionesSexuales) detailRelacionesSexuales.checked = relacionesSexualesSet.has(cell.dataset.date);
+      detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   // Conserva borradores de formularios de ciclos/síntomas para que guardar uno

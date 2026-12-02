@@ -24,6 +24,7 @@ require_once __DIR__ . '/models/UserModel.php';
 require_once __DIR__ . '/models/CycleModel.php';
 require_once __DIR__ . '/models/SymptomModel.php';
 require_once __DIR__ . '/models/DiaryModel.php';
+require_once __DIR__ . '/models/RelacionesSexualesModel.php';
 require_once __DIR__ . '/models/PredictionModel.php';
 require_once __DIR__ . '/models/RecommendationModel.php';
 require_once __DIR__ . '/models/NotificationModel.php';

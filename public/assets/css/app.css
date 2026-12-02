@@ -30,8 +30,11 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccc;border-
 .table-wrap{overflow:auto} table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:.95rem}
 .inline-form{display:inline} .check{display:flex;gap:10px;align-items:center} .check input{width:auto}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-head{font-size:.8rem;color:var(--muted);text-align:center;padding:6px 0}
-.cal-day{min-height:44px;border:1px solid var(--border);border-radius:8px;padding:6px;font-size:.85rem;background:#fff}
-.cal-day.empty{background:transparent;border:none}
+.cal-day{min-height:44px;border:1px solid var(--border);border-radius:8px;padding:6px;font-size:.85rem;background:#fff;font-family:inherit;color:inherit;text-align:left;cursor:pointer;position:relative;display:flex;align-items:flex-start;justify-content:flex-start}
+.cal-day:hover{border-color:var(--primary)}
+.cal-day:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.cal-day.empty{background:transparent;border:none;cursor:default}
+.cal-day.has-relaciones-sexuales::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#7a1f4b;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .cal-day.phase-menstrual{background:#ffd8e1;border-color:#f2a7ba;font-weight:700}
 .cal-day.phase-folicular{background:#dff3ff;border-color:#9fd0f0}
 .cal-day.phase-ovulacion{background:#fff1c9;border-color:#efcf76;font-weight:700}
@@ -43,5 +46,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccc;border-
 .legend-dot.phase-folicular{background:#dff3ff;border-color:#9fd0f0}
 .legend-dot.phase-ovulacion{background:#fff1c9;border-color:#efcf76}
 .legend-dot.phase-lutea{background:#e7ddff;border-color:#bca3e6}
+.legend-dot.relaciones-sexuales{background:#7a1f4b;border-color:#7a1f4b;border-radius:50%}
+#day-detail{scroll-margin-top:90px}
 @media (max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}.nav-wrap{align-items:flex-start;flex-direction:column}}
 @media (max-width:360px){.container{width:min(1100px,calc(100% - 20px))} .card{padding:16px}}
