@@ -1,6 +1,30 @@
 // Calendario: las fases las calcula PHP (CycleCalculator) y llegan en data-phases.
 // Así la vista y la predicción usan exactamente la misma lógica (SP-01/SP-02).
 document.addEventListener('DOMContentLoaded', () => {
+  // Confirmación antes de cerrar sesión.
+  const logoutForm = document.getElementById('logout-form');
+  const logoutDialog = document.getElementById('logout-dialog');
+  if (logoutForm && logoutDialog) {
+    const confirmButton = document.getElementById('logout-confirm');
+    const closeButton = logoutDialog.querySelector('[data-close-dialog]');
+    logoutForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (typeof logoutDialog.showModal === 'function') {
+        logoutDialog.showModal();
+      } else if (window.confirm('¿Seguro que quieres salir de tu cuenta?')) {
+        logoutForm.submit();
+      }
+    });
+    if (closeButton) closeButton.addEventListener('click', () => logoutDialog.close());
+    if (confirmButton) confirmButton.addEventListener('click', () => {
+      logoutDialog.close();
+      logoutForm.submit();
+    });
+    logoutDialog.addEventListener('click', (event) => {
+      if (event.target === logoutDialog) logoutDialog.close();
+    });
+  }
+
   const cal = document.getElementById('calendar');
   if (cal) {
     let phases = {};

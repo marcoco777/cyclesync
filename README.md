@@ -65,8 +65,9 @@ Aplicación web para seguimiento personal del ciclo menstrual.
 - Confirmación de cuenta y recordatorios simulados (registro en tabla `notificaciones`).
 - Registro de ciclos y síntomas, sin fechas futuras ni rangos de ciclo superpuestos.
 - Registro privado de relaciones sexuales por día, visible en el calendario.
-- Formulario inicial con fecha de inicio y fin del último periodo, duración del ciclo y datos de seguimiento.
+- Formulario inicial de una sola vez tras crear la cuenta, con fecha de inicio y fin obligatorias del último periodo, duración del ciclo y datos de seguimiento.
 - Diario emocional privado por usuaria, con estado de ánimo seleccionable desde una lista y entradas plegables por fecha.
+- Navegación con sección activa resaltada y confirmación antes de cerrar sesión.
 - Predicción aproximada del próximo periodo desde 1 ciclo con duración conocida (SP-01/SP-02 cerrados).
 - Fases estimadas en calendario (incluye un ciclo anterior y uno posterior a los registros) y dashboard con duración promedio y ovulación aproximada 14 días antes.
 - Recomendaciones generales por fase con fuentes oficiales (SP-03 cerrado).

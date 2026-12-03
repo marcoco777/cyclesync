@@ -47,7 +47,7 @@ final class AuthController {
             'estado' => 'simulado',
         ]);
 
-        set_flash('success', 'Cuenta creada. Se simuló el envío de confirmación por correo.');
+        set_flash('success', 'Cuenta creada. Inicia sesión para completar tu formulario inicial. Se simuló el envío de confirmación por correo.');
         redirect(base_url('/index.php?page=login'));
     }
 
@@ -62,7 +62,9 @@ final class AuthController {
         }
         Auth::login($user);
         set_flash('success', 'Sesión iniciada correctamente.');
-        redirect(base_url('/index.php?page=onboarding'));
+        $onboarding = OnboardingModel::findByUser((int)$user['id']);
+        $hasCycles = CycleModel::latestByUser((int)$user['id']) !== null;
+        redirect(base_url(($onboarding || $hasCycles) ? '/index.php?page=dashboard' : '/index.php?page=onboarding'));
     }
 
     public static function logout(): void {

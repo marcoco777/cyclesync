@@ -14,14 +14,14 @@ $formChecked = static function (string $key) use ($existing): bool {
 ?>
 <section class="card narrow">
   <h2>Formulario inicial</h2>
-  <p class="muted">Completa esta información para generar tu plan inicial. Si la duración del ciclo está fuera de 18 a 45 días, se marcará como irregular. Las fechas no pueden ser futuras.</p>
+  <p class="muted">Completa esta información para generar tu plan inicial. Si la duración del ciclo está fuera de 18 a 45 días, se marcará como irregular. La fecha de fin del periodo es obligatoria y ninguna fecha puede ser futura.</p>
   <form method="post" action="<?= e(base_url('/index.php?action=onboarding.store')) ?>" class="form">
     <?= csrf_field() ?>
     <label>Fecha de inicio del último periodo
       <input type="date" name="fecha_ultimo_periodo" max="<?= e(date('Y-m-d')) ?>" required value="<?= e($formValue('fecha_ultimo_periodo')) ?>">
     </label>
-    <label>Fecha de fin del último periodo (opcional)
-      <input type="date" name="fecha_fin_periodo" max="<?= e(date('Y-m-d')) ?>" value="<?= e((string)old('fecha_fin_periodo', $fechaFinInicial)) ?>">
+    <label>Fecha de fin del último periodo
+      <input type="date" name="fecha_fin_periodo" max="<?= e(date('Y-m-d')) ?>" required value="<?= e((string)old('fecha_fin_periodo', $fechaFinInicial)) ?>">
     </label>
     <label>Duración del ciclo en días (18 a 45 = normal)
       <input type="number" name="duracion_ciclo_dias" min="15" max="60" required value="<?= e($formValue('duracion_ciclo_dias')) ?>">

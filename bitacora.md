@@ -519,3 +519,22 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Prueba de renderizado del diario: dos entradas plegables, fecha como título, nota larga conservada y texto "Sin nota." cuando corresponde.
 - [x] No se requiere migración de base de datos: la fecha de fin se guarda en `ciclos.fecha_fin` y la duración en `ciclos.duracion_dias`.
 - [ ] Pendiente en VPS: `git pull`, recarga forzada y prueba manual del formulario inicial con fecha de fin y del diario con una nota larga.
+
+## Actualización - 2026-12-02 (confirmación de salida, sección activa y formulario inicial único)
+
+### Actividades realizadas
+
+- [x] `app/views/layout.php`: el enlace "Formulario inicial" se eliminó de la navegación principal.
+- [x] La navegación resalta la sección actual con la clase `active` y `aria-current="page"`; se añadió el estilo correspondiente en `public/assets/css/app.css`.
+- [x] El botón "Salir" abre un recuadro de confirmación antes de cerrar la sesión. Se implementó con `<dialog>` en `layout.php` y un manejador en `public/assets/js/app.js`, con confirmación nativa como respaldo.
+- [x] `OnboardingController::show()`: si la cuenta ya completó el formulario inicial o ya tiene ciclos registrados, redirige al dashboard; el formulario deja de ser un apartado permanente.
+- [x] `AuthController::login()`: las cuentas con formulario inicial completado o con ciclos registrados entran directo al dashboard; las cuentas nuevas sin datos pasan al formulario inicial.
+- [x] La fecha de fin del último periodo ahora es obligatoria en el formulario inicial, tanto en el atributo `required` del campo como en la validación del servidor.
+- [x] Se actualizaron los textos de ayuda del formulario y el estado funcional del `README.md`.
+
+### Resultado / validación
+
+- [x] `php -l` OK en `layout.php`, `OnboardingController.php`, `AuthController.php` y la vista del formulario inicial.
+- [x] Prueba de renderizado del formulario: el campo de fecha de fin tiene `required` y ya no aparece como opcional.
+- [x] No se requiere migración de base de datos.
+- [ ] Pendiente en VPS: `git pull`, recarga forzada y prueba manual del cierre de sesión, la sección activa y el alta de una cuenta nueva hasta completar el formulario inicial.

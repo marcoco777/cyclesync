@@ -4,9 +4,14 @@ declare(strict_types=1);
 final class OnboardingController {
     public static function show(): void {
         Auth::requireAuth();
-        $existing = OnboardingModel::findByUser(Auth::id());
-        $cycles = CycleModel::allByUser(Auth::id());
-        $initialCycle = count($cycles) === 1 ? $cycles[0] : null;
+        $userId = Auth::id();
+        $existing = OnboardingModel::findByUser($userId);
+        $cycles = CycleModel::allByUser($userId);
+        // El formulario inicial es un paso único después de crear la cuenta.
+        if ($existing || $cycles) {
+            redirect(base_url('/index.php?page=dashboard'));
+        }
+        $initialCycle = null;
         view('onboarding/form', [
             'title' => 'Formulario inicial',
             'existing' => $existing,
@@ -31,9 +36,12 @@ final class OnboardingController {
         $errors = [];
         if (!Validator::date($fecha)) $errors[] = 'La fecha del Último periodo es inválida.';
         if (Validator::isFutureDate($fecha)) $errors[] = 'La fecha del último periodo no puede ser posterior a hoy.';
-        if ($fechaFin !== '' && !Validator::date($fechaFin)) $errors[] = 'La fecha de fin del periodo es inválida.';
-        if ($fechaFin !== '' && Validator::date($fecha) && $fechaFin < $fecha) $errors[] = 'La fecha de fin del periodo no puede ser anterior al inicio.';
-        if ($fechaFin !== '' && Validator::isFutureDate($fechaFin)) $errors[] = 'La fecha de fin del periodo no puede ser posterior a hoy.';
+        if ($fechaFin === '') $errors[] = 'La fecha de fin del periodo es obligatoria.';
+        else {
+            if (!Validator::date($fechaFin)) $errors[] = 'La fecha de fin del periodo es inválida.';
+            if (Validator::date($fecha) && $fechaFin < $fecha) $errors[] = 'La fecha de fin del periodo no puede ser anterior al inicio.';
+            if (Validator::isFutureDate($fechaFin)) $errors[] = 'La fecha de fin del periodo no puede ser posterior a hoy.';
+        }
         if (!Validator::intRange($duracion, 15, 60)) $errors[] = 'La duración del ciclo debe estar entre 15 y 60 días.';
         if ($errors) { foreach ($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=onboarding')); }
 
