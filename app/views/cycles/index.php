@@ -1,3 +1,27 @@
+<?php
+$symptomEmoji = static function (string $type): string {
+    $text = function_exists('mb_strtolower') ? mb_strtolower($type, 'UTF-8') : strtolower($type);
+    $map = [
+        'cólico' => '🌊', 'colico' => '🌊', 'cabeza' => '🤕', 'migraña' => '🤕',
+        'hinchazón' => '🎈', 'hinchazon' => '🎈', 'seno' => '🌸', 'pecho' => '🌸',
+        'cansancio' => '😴', 'fatiga' => '😴', 'acné' => '✨', 'acne' => '✨',
+        'náusea' => '🍃', 'nausea' => '🍃', 'antojo' => '🍫', 'insomnio' => '🌙',
+        'irritabilidad' => '🔥', 'flujo' => '💧', 'espalda' => '🫧', 'dolor' => '💗',
+    ];
+    foreach ($map as $needle => $emoji) {
+        if (str_contains($text, $needle)) {
+            return $emoji;
+        }
+    }
+    return '🌿';
+};
+?>
+<section class="page-head">
+  <p class="eyebrow">Ciclos y calendario</p>
+  <h1>Tu mapa menstrual 🩸</h1>
+  <p class="muted">Registra tus periodos, síntomas y momentos especiales. Cada dato ayuda a que tus estimaciones sean más tuyas.</p>
+</section>
+
 <section class="grid-2">
   <article class="card">
     <h2>Registrar ciclo</h2>
@@ -10,7 +34,7 @@
       <label>Intensidad (1-5)<input type="number" name="intensidad" min="1" max="5"></label>
       <label>Notas<textarea name="notas" rows="2"></textarea></label>
       <button class="btn" type="submit">Guardar ciclo</button>
-      <p class="muted">No se permiten fechas futuras ni rangos que se superpongan con otro ciclo ya registrado.</p>
+      <p class="note">No se permiten fechas futuras ni rangos que se superpongan con otro ciclo ya registrado.</p>
     </form>
   </article>
   <article class="card">
@@ -25,6 +49,7 @@
     </form>
   </article>
 </section>
+
 <section class="card">
   <h2>Historial de ciclos</h2>
   <?php if ($cycles): ?>
@@ -42,8 +67,14 @@
     <?php endforeach; ?>
     </tbody>
   </table></div>
-  <?php else: ?><p class="muted">No hay ciclos registrados.</p><?php endif; ?>
+  <?php else: ?>
+    <div class="empty-state">
+      <span class="empty-emoji">🌙</span>
+      <p>Aún no hay ciclos registrados. Tu primer registro abre la puerta a tus estimaciones.</p>
+    </div>
+  <?php endif; ?>
 </section>
+
 <section class="card" id="calendar-section">
   <div class="calendar-header">
     <a class="btn btn-secondary btn-sm" href="<?= e(base_url('/index.php?page=cycles&month=' . urlencode($prevMonth) . '#calendar-section')) ?>">&larr; Mes anterior</a>
@@ -62,8 +93,9 @@
     <span class="legend-item"><span class="legend-dot phase-lutea"></span>Lútea</span>
     <span class="legend-item"><span class="legend-dot relaciones-sexuales"></span>Relaciones sexuales</span>
   </div>
-  <p class="muted">Puedes navegar meses anteriores y posteriores. Además de tus periodos registrados, el calendario estima el ciclo anterior y el siguiente a partir de la duración promedio: sus días de sangrado y fases usan los mismos colores. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
+  <p class="note">Puedes navegar meses anteriores y posteriores. Además de tus periodos registrados, el calendario estima el ciclo anterior y el siguiente a partir de la duración promedio: sus días de sangrado y fases usan los mismos colores. Es una estimación, no un diagnóstico ni método anticonceptivo.</p>
 </section>
+
 <section class="card" id="day-detail">
   <h2>Detalle del día</h2>
   <form method="post" action="<?= e(base_url('/index.php?action=relaciones_sexuales.save')) ?>" class="form">
@@ -72,11 +104,21 @@
     <label class="check"><input type="checkbox" id="day-detail-relaciones-sexuales" name="hubo_relaciones_sexuales" value="1" <?= $relacionesSexualesSelected ? 'checked' : '' ?>> Hubo relaciones sexuales</label>
     <button class="btn" type="submit">Guardar registro del día</button>
   </form>
-  <p class="muted">Este registro es privado y solo se muestra en tu cuenta. Haz clic en un día del calendario para cargar la fecha; si marcas la casilla, ese día se mostrará con un punto.</p>
+  <p class="note">Este registro es privado y solo se muestra en tu cuenta. Haz clic en un día del calendario para cargar la fecha; si marcas la casilla, ese día se mostrará con un punto.</p>
 </section>
+
 <section class="card">
   <h2>Síntomas recientes</h2>
   <?php if ($symptoms): ?>
-    <ul class="list"><?php foreach ($symptoms as $s): ?><li><?= e($s['fecha']) ?> - <?= e($s['tipo_sintoma']) ?> <?= $s['intensidad']? '(intensidad '.e((string)$s['intensidad']).')':'' ?></li><?php endforeach; ?></ul>
-  <?php else: ?><p class="muted">Sin síntomas.</p><?php endif; ?>
+    <ul class="list">
+      <?php foreach ($symptoms as $s): ?>
+        <li><?= e($s['fecha']) ?> · <?= $symptomEmoji((string)$s['tipo_sintoma']) ?> <?= e($s['tipo_sintoma']) ?> <?= $s['intensidad'] ? '(intensidad ' . e((string)$s['intensidad']) . ')' : '' ?></li>
+      <?php endforeach; ?>
+    </ul>
+  <?php else: ?>
+    <div class="empty-state">
+      <span class="empty-emoji">🌿</span>
+      <p>Sin síntomas registrados. Anota cómo te sientes para conocer mejor tus patrones.</p>
+    </div>
+  <?php endif; ?>
 </section>

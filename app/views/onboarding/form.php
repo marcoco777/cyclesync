@@ -12,7 +12,8 @@ $formChecked = static function (string $key) use ($existing): bool {
     return (bool) old($key, $existing[$key] ?? 0);
 };
 ?>
-<section class="card narrow">
+<section class="card narrow auth-card onboarding-card">
+  <p class="eyebrow">Tu primer paso</p>
   <h2>Formulario inicial</h2>
   <p class="muted">Completa esta información para generar tu plan inicial. Si la duración del ciclo está fuera de 18 a 45 días, se marcará como irregular. La fecha de fin del periodo es obligatoria y ninguna fecha puede ser futura.</p>
   <form method="post" action="<?= e(base_url('/index.php?action=onboarding.store')) ?>" class="form">
@@ -34,6 +35,6 @@ $formChecked = static function (string $key) use ($existing): bool {
     <label class="check"><input type="checkbox" name="padece_trastorno_hormonal" value="1" <?= $formChecked('padece_trastorno_hormonal')?'checked':'' ?>> ¿Padeces algún trastorno hormonal?</label>
     <label class="check"><input type="checkbox" name="vida_sexual_activa" value="1" <?= $formChecked('vida_sexual_activa')?'checked':'' ?>> ¿Tienes vida sexual activa?</label>
     <label class="check"><input type="checkbox" name="activar_notificaciones" value="1" <?= $formChecked('activar_notificaciones')?'checked':'' ?>> Activar recordatorios del ciclo por correo (simulados)</label>
-    <button class="btn" type="submit">Crear mi plan</button>
+    <button class="btn btn-block" type="submit">Crear mi plan</button>
   </form>
 </section>

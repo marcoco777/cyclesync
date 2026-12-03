@@ -1,3 +1,19 @@
+<?php
+$moodEmoji = static function (string $mood): string {
+    $map = [
+        'Agradecida' => '🙏', 'Alegre' => '😊', 'Ansiosa' => '😟', 'Cansada' => '😴',
+        'Con niebla mental' => '🌫️', 'Enojada' => '😠', 'Irritable' => '🌶️', 'Motivada' => '✨',
+        'Neutral' => '😐', 'Sensible' => '🥺', 'Tranquila' => '🌿', 'Triste' => '💧',
+    ];
+    return $map[$mood] ?? '🌸';
+};
+?>
+<section class="page-head">
+  <p class="eyebrow">Diario emocional</p>
+  <h1>Un refugio para tus emociones 📖</h1>
+  <p class="muted">Escribe sin filtros. Tus entradas son privadas y solo tú puedes verlas.</p>
+</section>
+
 <section class="grid-2">
   <article class="card">
     <h2>Nueva entrada</h2>
@@ -13,19 +29,20 @@
         </select>
       </label>
       <label>Emoción<input type="text" name="emocion" required placeholder="Ej. calma, preocupación, entusiasmo"></label>
-      <label>Nota<textarea name="nota" rows="4"></textarea></label>
+      <label>Nota<textarea name="nota" rows="4" placeholder="¿Qué quieres recordar de este día?"></textarea></label>
       <button class="btn" type="submit">Guardar entrada</button>
     </form>
   </article>
   <article class="card">
     <h2>Mis entradas</h2>
     <?php if ($entries): ?>
-      <p class="muted">Haz clic en la fecha para ver la entrada.</p>
+      <p class="note">Haz clic en la fecha para abrir tu entrada.</p>
       <ul class="list diary-list">
       <?php foreach ($entries as $eRow): ?>
         <li class="diary-entry">
           <details>
             <summary class="diary-summary">
+              <span class="diary-mood" aria-hidden="true"><?= $moodEmoji((string)$eRow['estado_animo']) ?></span>
               <strong><?= e($eRow['fecha']) ?></strong>
               <span class="muted">— <?= e($eRow['estado_animo']) ?> / <?= e($eRow['emocion']) ?></span>
             </summary>
@@ -34,6 +51,11 @@
         </li>
       <?php endforeach; ?>
       </ul>
-    <?php else: ?><p class="muted">No hay entradas. Tu diario es privado por cuenta.</p><?php endif; ?>
+    <?php else: ?>
+      <div class="empty-state">
+        <span class="empty-emoji">🌷</span>
+        <p>Sin entradas de diario. Tu primer recuerdo empieza con una palabra.</p>
+      </div>
+    <?php endif; ?>
   </article>
 </section>

@@ -7,13 +7,18 @@ $currentPage = $_GET['page'] ?? 'home';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CycleSync+ te acompaña a registrar y comprender tu ciclo menstrual, síntomas y emociones en un espacio privado y cálido.">
   <title><?= e(($title ?? 'CycleSync+') . ' | CycleSync+') ?></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(base_url('/assets/css/app.css')) ?>">
 </head>
-<body>
+<body class="page-<?= e($currentPage) ?>">
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <header class="topbar">
     <div class="container nav-wrap">
-      <a class="brand" href="<?= e(base_url('/index.php')) ?>">CycleSync+</a>
+      <a class="brand" href="<?= e(base_url('/index.php')) ?>"><span class="brand-mark" aria-hidden="true">✿</span>CycleSync+</a>
       <nav class="nav">
         <?php if ($user): ?>
           <a href="<?= e(base_url('/index.php?page=dashboard')) ?>"<?= $currentPage === 'dashboard' ? ' class="active" aria-current="page"' : '' ?>>Dashboard</a>
@@ -33,7 +38,7 @@ $currentPage = $_GET['page'] ?? 'home';
       </nav>
     </div>
   </header>
-  <main class="container">
+  <main class="container" id="main-content">
     <?php if (Database::isDemo()): ?>
       <div class="alert alert-error">Modo demo activo: no se usa MySQL y los datos no se guardan de forma permanente.</div>
     <?php endif; ?>

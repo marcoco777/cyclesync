@@ -538,3 +538,27 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Prueba de renderizado del formulario: el campo de fecha de fin tiene `required` y ya no aparece como opcional.
 - [x] No se requiere migración de base de datos.
 - [ ] Pendiente en VPS: `git pull`, recarga forzada y prueba manual del cierre de sesión, la sección activa y el alta de una cuenta nueva hasta completar el formulario inicial.
+
+## Actualización - 2026-12-02 (rediseño visual "Atardecer")
+
+### Actividades realizadas
+
+- [x] `public/assets/css/app.css`: reescritura completa del estilo con paleta cálida centralizada en variables CSS (durazno `#FFB59E`, coral `#F2787A`, lavanda `#CDB4DB`, fondo `#FFF8F3`, texto `#5B2A4E`, secundario `#7D6473`, dorado `#E9C46A`). Se eliminaron bordes grises y se usaron bordes de 24 a 32 px con sombras de tinte coral.
+- [x] Tipografía con Google Fonts: Fraunces para títulos y Nunito para texto. Sin frameworks ni dependencias nuevas.
+- [x] Fondo con blobs orgánicos difuminados y animación suave `blobFloat`; animaciones de entrada `rise` escalonadas, anillo animado y elevación al pasar el cursor. Todo respeta `prefers-reduced-motion`.
+- [x] `app/views/layout.php`: precarga de fuentes, marca con flor, enlace "Saltar al contenido", `body` con clase por página, `main` con `id="main-content"` y metadescripción.
+- [x] `app/views/dashboard/index.php`: diseño bento con "Resumen" como tarjeta grande degradada y saludo "Hola, {nombre} 🌸". El texto "Fase estimada" se reemplazó por un anillo SVG del ciclo con color por fase, marcador del día actual y "Día X" más la fase al centro.
+- [x] "Próximo periodo" como cuenta regresiva grande con la fecha pequeña debajo; ovulación y ventana fértil como chips; síntomas recientes con emoji y puntos de intensidad; diario reciente con emoji; estados vacíos cálidos.
+- [x] Se restilizaron Ciclos y calendario (incluida la leyenda de fases y relaciones sexuales), Diario, Recomendaciones, Notificaciones, Mi cuenta, las pantallas de login y registro, el formulario inicial y la portada.
+- [x] No se modificaron controladores, modelos, consultas, rutas ni nombres de campos. El anillo usa `$latestCycle`, `$prediction` y `$phase`; la geometría se calcula solo para presentación.
+- [x] Se conservaron las clases del calendario (`cal-day`, `phase-*`, `has-relaciones-sexuales`) y la estructura `details`/`summary` del diario (`diary-entry`, `diary-summary`, `diary-note`).
+
+### Resultado / validación
+
+- [x] `php -l` sin errores en `layout.php`, dashboard, ciclos, diario, recomendaciones, notificaciones, cuenta, login, registro, formulario inicial y portada.
+- [x] Llaves CSS balanceadas (236 aperturas y 236 cierres) y `git diff --check` sin observaciones.
+- [x] Prueba de renderizado con datos de ejemplo: 35 casos OK; se conservan los formularios, acciones, campos, `required`, calendario y notas largas.
+- [x] Prueba en navegador de escritorio y en ancho móvil de 390 px sin desbordamiento horizontal; calendario y tarjetas se adaptan.
+- [x] Lighthouse: accesibilidad 100, buenas prácticas 100 y SEO 100 en dashboard, ciclos, diario, recomendaciones, notificaciones, cuenta y login.
+- [x] El modo demo se activó solo para la verificación visual y se revirtió a `false`.
+- [ ] Pendiente en VPS: `git pull`, recarga forzada y revisión visual en Chrome, Firefox y Edge.
