@@ -95,14 +95,14 @@ final class OnboardingController {
             NotificationModel::create($userId, [
                 'tipo' => 'recordatorio_activado',
                 'asunto' => 'Recordatorios del ciclo activados',
-                'cuerpo' => 'Has activado los recordatorios del ciclo. Este envío es simulado.',
+                'cuerpo' => 'Has activado los recordatorios del ciclo. Te avisaremos antes de tu próximo periodo.',
                 'estado' => 'simulado',
             ]);
         }
 
         $msg = 'Formulario inicial guardado. Se generó tu plan inicial.';
         if ($irregular) $msg .= ' El ciclo fue marcado como irregular (fuera de 18-45 días).';
-        if ($activarNotif === 1) $msg .= ' Recordatorios activados (simulados).';
+        if ($activarNotif === 1) $msg .= ' Recordatorios activados.';
         set_flash('success', $msg);
         redirect(base_url('/index.php?page=dashboard'));
     }

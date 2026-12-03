@@ -43,11 +43,11 @@ final class AuthController {
         NotificationModel::create($id, [
             'tipo' => 'confirmacion_cuenta',
             'asunto' => 'Confirma tu cuenta CycleSync+',
-            'cuerpo' => 'Simulación de correo. Usa este enlace para confirmar: ' . base_url('/index.php?page=confirm&token=' . $token),
+            'cuerpo' => 'Confirma tu cuenta usando este enlace: ' . base_url('/index.php?page=confirm&token=' . $token),
             'estado' => 'simulado',
         ]);
 
-        set_flash('success', 'Cuenta creada. Inicia sesión para completar tu formulario inicial. Se simuló el envío de confirmación por correo.');
+        set_flash('success', 'Cuenta creada. Revisa tu correo para confirmar tu cuenta e inicia sesión para completar tu formulario inicial.');
         redirect(base_url('/index.php?page=login'));
     }
 

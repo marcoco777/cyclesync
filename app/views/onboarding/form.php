@@ -34,7 +34,7 @@ $formChecked = static function (string $key) use ($existing): bool {
     <label class="check"><input type="checkbox" name="usa_anticonceptivo" value="1" <?= $formChecked('usa_anticonceptivo')?'checked':'' ?>> ¿Usas algún método anticonceptivo?</label>
     <label class="check"><input type="checkbox" name="padece_trastorno_hormonal" value="1" <?= $formChecked('padece_trastorno_hormonal')?'checked':'' ?>> ¿Padeces algún trastorno hormonal?</label>
     <label class="check"><input type="checkbox" name="vida_sexual_activa" value="1" <?= $formChecked('vida_sexual_activa')?'checked':'' ?>> ¿Tienes vida sexual activa?</label>
-    <label class="check"><input type="checkbox" name="activar_notificaciones" value="1" <?= $formChecked('activar_notificaciones')?'checked':'' ?>> Activar recordatorios del ciclo por correo (simulados)</label>
+    <label class="check"><input type="checkbox" name="activar_notificaciones" value="1" <?= $formChecked('activar_notificaciones')?'checked':'' ?>> Activar recordatorios del ciclo por correo</label>
     <button class="btn btn-block" type="submit">Crear mi plan</button>
   </form>
 </section>

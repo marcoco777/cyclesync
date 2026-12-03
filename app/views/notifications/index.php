@@ -1,3 +1,21 @@
+<?php
+// Etiquetas visibles: los estados internos de envío no se muestran tal cual.
+$typeLabels = [
+    'confirmacion_cuenta' => 'Confirmación de cuenta',
+    'recordatorio_activado' => 'Recordatorios activados',
+    'recordatorio_periodo' => 'Recordatorio de periodo',
+    'recordatorio_ovulacion' => 'Recordatorio de ovulación',
+];
+$stateLabels = [
+    'enviado' => 'Enviada',
+    'enviada' => 'Enviada',
+    'programado' => 'Programada',
+    'programada' => 'Programada',
+    'pendiente' => 'Pendiente',
+    'error' => 'No enviada',
+    'fallido' => 'No enviada',
+];
+?>
 <section class="page-head">
   <p class="eyebrow">Recordatorios</p>
   <h1>Tu ciclo, a tiempo ⏰</h1>
@@ -12,20 +30,24 @@
       <label class="switch">
         <input type="checkbox" name="recordatorios_activos" value="1" <?= ((int)($user['recordatorios_activos'] ?? 0)===1)?'checked':'' ?>>
         <span class="switch-track" aria-hidden="true"></span>
-        <span>Activar recordatorios por correo (simulados)</span>
+        <span>Activar recordatorios por correo</span>
       </label>
       <button class="btn" type="submit">Guardar configuración</button>
     </form>
     <p class="note">Si están desactivados, no se generan notificaciones.</p>
   </article>
   <article class="card">
-    <h2>Historial de notificaciones simuladas</h2>
+    <h2>Historial de notificaciones</h2>
     <?php if ($notifications): ?>
       <ul class="list">
         <?php foreach ($notifications as $n): ?>
+          <?php
+            $tipoLabel = $typeLabels[$n['tipo']] ?? ucfirst(str_replace('_', ' ', (string)$n['tipo']));
+            $estadoLabel = $stateLabels[(string)$n['estado']] ?? null;
+          ?>
           <li class="notification-item">
-            <strong><?= e($n['tipo']) ?></strong>
-            <span class="notification-meta"><?= e($n['estado']) ?> · <?= e($n['creado_en']) ?></span>
+            <strong><?= e($tipoLabel) ?></strong>
+            <span class="notification-meta"><?= $estadoLabel ? e($estadoLabel) . ' · ' : '' ?><?= e($n['creado_en']) ?></span>
             <span><?= e($n['asunto']) ?></span>
           </li>
         <?php endforeach; ?>

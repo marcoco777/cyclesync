@@ -562,3 +562,19 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Lighthouse: accesibilidad 100, buenas prácticas 100 y SEO 100 en dashboard, ciclos, diario, recomendaciones, notificaciones, cuenta y login.
 - [x] El modo demo se activó solo para la verificación visual y se revirtió a `false`.
 - [ ] Pendiente en VPS: `git pull`, recarga forzada y revisión visual en Chrome, Firefox y Edge.
+
+## Actualización - 2026-12-02 (textos de interfaz sin códigos internos ni "simulado")
+
+### Actividades realizadas
+
+- [x] `app/views/account/index.php`: se quitó la referencia interna "(SP-04)" del texto visible.
+- [x] `app/views/notifications/index.php` y `app/views/onboarding/form.php`: se eliminó la palabra "simulados" de las etiquetas de recordatorios.
+- [x] `app/views/notifications/index.php`: el historial ya no muestra el estado interno tal cual (`simulado`); traduce tipos y estados a etiquetas legibles y omite los estados no reconocidos. Los envíos reales futuros mostrarán "Enviada" o "Programada" sin tocar la vista.
+- [x] `AuthController`, `NotificationController` y `OnboardingController`: se quitaron las menciones a simulación de los mensajes y cuerpos de notificación visibles; ahora se redactan como notificaciones reales.
+- [x] No se implementó el envío real de correo; los estados internos (`simulado`) y el canal se conservan en la base de datos para no falsear el envío.
+
+### Resultado / validación
+
+- [x] `php -l` OK en las vistas y controladores modificados.
+- [x] Prueba de renderizado: 40 casos OK, incluida la ausencia de "simulado" y de códigos SP en las páginas visibles.
+- [x] Sin cambios de lógica, rutas, consultas ni campos. No se requiere migración de base de datos.

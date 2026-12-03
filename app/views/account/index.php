@@ -6,7 +6,7 @@
 
 <section class="card">
   <h2>Mi cuenta y privacidad</h2>
-  <p class="muted">Conservamos tus registros mientras tu cuenta esté activa. No hay borrado automático. Puedes eliminar tus datos cuando quieras (SP-04).</p>
+  <p class="muted">Conservamos tus registros mientras tu cuenta esté activa. No hay borrado automático. Puedes eliminar tus datos cuando quieras.</p>
   <div class="chip-row">
     <span class="chip chip-lavender">Cuenta: <?= e(Auth::user()['correo'] ?? '') ?></span>
   </div>

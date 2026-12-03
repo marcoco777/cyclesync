@@ -27,10 +27,10 @@ final class NotificationController {
             NotificationModel::create($userId, [
                 'tipo' => 'recordatorio_activado',
                 'asunto' => 'Recordatorios activados',
-                'cuerpo' => 'Has activado los recordatorios de CycleSync+. Este envío es simulado.',
+                'cuerpo' => 'Has activado los recordatorios de CycleSync+. Te avisaremos antes de tu próximo periodo.',
                 'estado' => 'simulado',
             ]);
-            set_flash('success', 'Recordatorios activados. Se simuló una notificación.');
+            set_flash('success', 'Recordatorios activados correctamente.');
         } else {
             set_flash('success', 'Recordatorios desactivados. No se generarán notificaciones.');
         }
