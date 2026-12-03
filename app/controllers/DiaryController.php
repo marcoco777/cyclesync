@@ -20,6 +20,7 @@ final class DiaryController {
 
         $errors = [];
         if (!Validator::date($fecha)) $errors[] = 'La fecha es inválida.';
+        if (Validator::isFutureDate($fecha)) $errors[] = 'La fecha no puede ser posterior a hoy.';
         if (!Validator::required($estado)) $errors[] = 'El estado de ánimo es obligatorio.';
         elseif (!MoodOptions::isValid($estado)) $errors[] = 'Selecciona un estado de ánimo de la lista.';
         if (!Validator::required($emocion)) $errors[] = 'La emoción es obligatoria.';

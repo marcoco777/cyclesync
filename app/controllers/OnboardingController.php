@@ -5,7 +5,13 @@ final class OnboardingController {
     public static function show(): void {
         Auth::requireAuth();
         $existing = OnboardingModel::findByUser(Auth::id());
-        view('onboarding/form', ['title' => 'Formulario inicial', 'existing' => $existing]);
+        $cycles = CycleModel::allByUser(Auth::id());
+        $initialCycle = count($cycles) === 1 ? $cycles[0] : null;
+        view('onboarding/form', [
+            'title' => 'Formulario inicial',
+            'existing' => $existing,
+            'initialCycle' => $initialCycle,
+        ]);
     }
 
     public static function store(): void {
@@ -13,6 +19,7 @@ final class OnboardingController {
         require_post();
         $userId = Auth::id();
         $fecha = trim((string)($_POST['fecha_ultimo_periodo'] ?? ''));
+        $fechaFin = trim((string)($_POST['fecha_fin_periodo'] ?? ''));
         $duracion = trim((string)($_POST['duracion_ciclo_dias'] ?? ''));
         $sintomas = trim((string)($_POST['sintomas_periodo'] ?? ''));
         $medicamento = isset($_POST['toma_medicamento']) ? 1 : 0;
@@ -23,11 +30,22 @@ final class OnboardingController {
 
         $errors = [];
         if (!Validator::date($fecha)) $errors[] = 'La fecha del Último periodo es inválida.';
+        if (Validator::isFutureDate($fecha)) $errors[] = 'La fecha del último periodo no puede ser posterior a hoy.';
+        if ($fechaFin !== '' && !Validator::date($fechaFin)) $errors[] = 'La fecha de fin del periodo es inválida.';
+        if ($fechaFin !== '' && Validator::date($fecha) && $fechaFin < $fecha) $errors[] = 'La fecha de fin del periodo no puede ser anterior al inicio.';
+        if ($fechaFin !== '' && Validator::isFutureDate($fechaFin)) $errors[] = 'La fecha de fin del periodo no puede ser posterior a hoy.';
         if (!Validator::intRange($duracion, 15, 60)) $errors[] = 'La duración del ciclo debe estar entre 15 y 60 días.';
         if ($errors) { foreach ($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=onboarding')); }
 
         $duracionInt = (int)$duracion;
         $irregular = ($duracionInt < 18 || $duracionInt > 45);
+
+        $duracionDias = null;
+        if ($fechaFin !== '') {
+            $inicioPeriodo = new DateTime($fecha);
+            $finPeriodo = new DateTime($fechaFin);
+            $duracionDias = (int)$inicioPeriodo->diff($finPeriodo)->days + 1;
+        }
 
         OnboardingModel::upsert($userId, [
             'fecha_ultimo_periodo' => $fecha,
@@ -39,17 +57,20 @@ final class OnboardingController {
             'vida_sexual_activa' => $vidaSexual,
         ]);
 
-        // Create initial cycle from onboarding (if user has no cycles yet)
-        $latest = CycleModel::latestByUser($userId);
-        if (!$latest) {
-            CycleModel::create($userId, [
-                'fecha_inicio' => $fecha,
-                'fecha_fin' => null,
-                'duracion_dias' => null,
-                'duracion_ciclo_dias' => $duracionInt,
-                'es_irregular' => $irregular,
-                'notas' => 'Creado desde formulario inicial',
-            ]);
+        // Crea el ciclo inicial o actualiza el que se creó desde este formulario.
+        $cycles = CycleModel::allByUser($userId);
+        $initialData = [
+            'fecha_inicio' => $fecha,
+            'fecha_fin' => $fechaFin !== '' ? $fechaFin : null,
+            'duracion_dias' => $duracionDias,
+            'duracion_ciclo_dias' => $duracionInt,
+            'es_irregular' => $irregular,
+            'notas' => 'Creado desde formulario inicial',
+        ];
+        if (!$cycles) {
+            CycleModel::create($userId, $initialData);
+        } elseif (count($cycles) === 1 && ($cycles[0]['notas'] ?? '') === 'Creado desde formulario inicial') {
+            CycleModel::update((int)$cycles[0]['id'], $userId, $initialData);
         }
 
         // SP-01: con el ciclo inicial ya es posible mostrar una predicción aproximada.

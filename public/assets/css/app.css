@@ -27,6 +27,15 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccc;border-
 .alert{padding:12px 14px;border-radius:10px;margin-bottom:12px}.alert-error{background:#fdecea;color:var(--danger)} .alert-success{background:#e8f5ec;color:var(--success)}
 .muted{color:var(--muted)} .footer{padding:0 0 24px;color:var(--muted)}
 .list{padding-left:18px;margin:0;display:grid;gap:8px}
+.diary-list{padding-left:0;list-style:none}
+.diary-entry{border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden}
+.diary-summary{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:10px 12px;cursor:pointer;list-style:none}
+.diary-summary:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.diary-summary::-webkit-details-marker{display:none}
+.diary-summary::after{content:"+";margin-left:auto;color:var(--primary);font-weight:700}
+.diary-entry details[open] .diary-summary{border-bottom:1px solid var(--border)}
+.diary-entry details[open] .diary-summary::after{content:"–"}
+.diary-note{padding:10px 12px;max-height:180px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 .table-wrap{overflow:auto} table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:.95rem}
 .inline-form{display:inline} .check{display:flex;gap:10px;align-items:center} .check input{width:auto}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-head{font-size:.8rem;color:var(--muted);text-align:center;padding:6px 0}

@@ -34,7 +34,7 @@ final class CycleController {
         $relacionesSexualesDates = RelacionesSexualesModel::datesByUser($userId, $monthStart, $monthEnd);
 
         $selectedDate = trim((string)($_GET['date'] ?? ''));
-        if (!Validator::date($selectedDate)) {
+        if (!Validator::date($selectedDate) || Validator::isFutureDate($selectedDate)) {
             $selectedDate = date('Y-m-d');
         }
         $relacionesSexualesSelected = RelacionesSexualesModel::has($userId, $selectedDate);
@@ -71,8 +71,20 @@ final class CycleController {
         if (!Validator::date($inicio)) $errors[] = 'La fecha de inicio es inválida.';
         if ($fin !== '' && !Validator::date($fin)) $errors[] = 'La fecha de fin es inválida.';
         if ($inicio && $fin && $fin < $inicio) $errors[] = 'La fecha de fin no puede ser anterior al inicio.';
+        if (Validator::isFutureDate($inicio)) $errors[] = 'La fecha de inicio no puede ser posterior a hoy.';
+        if ($fin !== '' && Validator::isFutureDate($fin)) $errors[] = 'La fecha de fin no puede ser posterior a hoy.';
         if ($duracionCiclo !== '' && !Validator::intRange($duracionCiclo, 15, 60)) $errors[] = 'La duración del ciclo debe estar entre 15 y 60 días.';
         if ($intensidad !== '' && !Validator::intRange($intensidad, 1, 5)) $errors[] = 'La intensidad debe estar entre 1 y 5.';
+
+        if (!$errors) {
+            $overlap = CycleModel::findOverlap($userId, $inicio, $fin !== '' ? $fin : null);
+            if ($overlap) {
+                $overlapInicio = (string)$overlap['fecha_inicio'];
+                $overlapFin = !empty($overlap['fecha_fin']) ? (string)$overlap['fecha_fin'] : $overlapInicio;
+                $rango = $overlapInicio === $overlapFin ? $overlapInicio : $overlapInicio . ' a ' . $overlapFin;
+                $errors[] = 'El rango se superpone con un ciclo ya registrado (' . $rango . '). Ajusta las fechas.';
+            }
+        }
 
         if ($errors) {
             foreach ($errors as $e) set_flash('error', $e);
@@ -125,6 +137,7 @@ final class CycleController {
 
         $errors = [];
         if (!Validator::date($fecha)) $errors[] = 'Fecha de síntoma inválida.';
+        if (Validator::isFutureDate($fecha)) $errors[] = 'La fecha del síntoma no puede ser posterior a hoy.';
         if (!Validator::required($tipo)) $errors[] = 'El tipo de síntoma es obligatorio.';
         if ($intensidad !== '' && !Validator::intRange($intensidad, 1, 5)) $errors[] = 'Intensidad debe estar entre 1 y 5.';
         if ($errors) { foreach ($errors as $e) set_flash('error', $e); redirect(base_url('/index.php?page=cycles')); }
@@ -149,6 +162,10 @@ final class CycleController {
 
         if (!Validator::date($fecha)) {
             set_flash('error', 'Fecha inválida para el registro del día.');
+            redirect(base_url('/index.php?page=cycles'));
+        }
+        if (Validator::isFutureDate($fecha)) {
+            set_flash('error', 'La fecha del registro no puede ser posterior a hoy.');
             redirect(base_url('/index.php?page=cycles'));
         }
 

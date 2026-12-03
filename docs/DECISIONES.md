@@ -20,6 +20,7 @@ Implementado en `app/helpers/CycleCalculator.php` y usado por dashboard, recomen
 - Ovulación estimada: `próximo periodo - 14 días`. Ventana fértil orientativa: 3 días antes y 1 día después de esa fecha.
 - Fase de una fecha: se toma el ciclo registrado más reciente con inicio menor o igual a la fecha; si la fecha cae en un rango de menstruación registrado, la fase es Menstrual. En caso contrario se calcula el día del ciclo por módulo de la duración promedio.
 - Calendario: además de los periodos registrados, se estima un ciclo completo inmediatamente anterior al primer registro y uno inmediatamente posterior al último, para que los meses contiguos no queden vacíos. El dashboard y las recomendaciones mantienen el cálculo sin esa proyección adicional.
+- Registro de ciclos: se rechazan fechas futuras y rangos de sangrado que se superpongan con otro ciclo de la misma cuenta.
 
 **Límite importante**: la ovulación y la ventana fértil son estimaciones de calendario. No son un método anticonceptivo y no sirven para evitar un embarazo. Ver `docs/DECISIONES.md` y los avisos en la interfaz.
 

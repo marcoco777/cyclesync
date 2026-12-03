@@ -3,20 +3,21 @@
     <h2>Registrar ciclo</h2>
     <form method="post" action="<?= e(base_url('/index.php?action=cycle.store')) ?>" class="form" data-draft="cycle">
       <?= csrf_field() ?>
-      <label>Fecha inicio menstruación<input type="date" name="fecha_inicio" required></label>
-      <label>Fecha fin menstruación<input type="date" name="fecha_fin"></label>
+      <label>Fecha inicio menstruación<input type="date" name="fecha_inicio" max="<?= e(date('Y-m-d')) ?>" required></label>
+      <label>Fecha fin menstruación<input type="date" name="fecha_fin" max="<?= e(date('Y-m-d')) ?>"></label>
       <label>Duración del ciclo (días)<input type="number" name="duracion_ciclo_dias" min="15" max="60" placeholder="Ej. 28"></label>
       <label>Síntoma físico (opcional)<input type="text" name="tipo_sintoma" placeholder="Cólico, dolor de cabeza..."></label>
       <label>Intensidad (1-5)<input type="number" name="intensidad" min="1" max="5"></label>
       <label>Notas<textarea name="notas" rows="2"></textarea></label>
       <button class="btn" type="submit">Guardar ciclo</button>
+      <p class="muted">No se permiten fechas futuras ni rangos que se superpongan con otro ciclo ya registrado.</p>
     </form>
   </article>
   <article class="card">
     <h2>Registrar síntoma por fecha</h2>
     <form method="post" action="<?= e(base_url('/index.php?action=symptom.store')) ?>" class="form" id="symptom-form" data-draft="symptom">
       <?= csrf_field() ?>
-      <label>Fecha<input type="date" name="fecha" required value="<?= e((string)($_GET['date'] ?? date('Y-m-d'))) ?>"></label>
+      <label>Fecha<input type="date" name="fecha" max="<?= e(date('Y-m-d')) ?>" required value="<?= e((string)($_GET['date'] ?? date('Y-m-d'))) ?>"></label>
       <label>Tipo de síntoma<input type="text" name="tipo_sintoma" required></label>
       <label>Intensidad (1-5)<input type="number" name="intensidad" min="1" max="5"></label>
       <label>Notas<textarea name="notas" rows="2"></textarea></label>
@@ -67,7 +68,7 @@
   <h2>Detalle del día</h2>
   <form method="post" action="<?= e(base_url('/index.php?action=relaciones_sexuales.save')) ?>" class="form">
     <?= csrf_field() ?>
-    <label>Fecha<input type="date" id="day-detail-date" name="fecha" required value="<?= e($selectedDate) ?>"></label>
+    <label>Fecha<input type="date" id="day-detail-date" name="fecha" max="<?= e(date('Y-m-d')) ?>" required value="<?= e($selectedDate) ?>"></label>
     <label class="check"><input type="checkbox" id="day-detail-relaciones-sexuales" name="hubo_relaciones_sexuales" value="1" <?= $relacionesSexualesSelected ? 'checked' : '' ?>> Hubo relaciones sexuales</label>
     <button class="btn" type="submit">Guardar registro del día</button>
   </form>

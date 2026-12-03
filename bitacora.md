@@ -477,3 +477,45 @@ Registro de progreso, decisiones y estado actual del proyecto.
 - [x] Prueba con datos equivalentes provenientes solo del formulario inicial: mismo resultado.
 - [x] Prueba de regresión: el dashboard sin proyección sigue devolviendo `null` para una fecha fuera del próximo periodo; un rango menstrual registrado se sigue mostrando aunque no haya duración de ciclo.
 - [ ] Pendiente en VPS: `git pull`, recarga forzada y verificación visual de los meses anterior y posterior con datos reales.
+
+## Actualización - 2026-12-02 (validación de solapamientos y fechas futuras)
+
+### Actividades realizadas
+
+- [x] `Validator::isFutureDate()`: nueva validación reutilizable para rechazar fechas posteriores a hoy.
+- [x] `CycleModel::findOverlap()`: detecta si el rango de un nuevo ciclo se superpone con otro ciclo de la misma usuaria. Un ciclo sin fecha de fin ocupa solo su día de inicio.
+- [x] `CycleController::store()`: rechaza fechas de inicio o fin futuras y rangos que se solapen con ciclos ya registrados; muestra el rango existente en el mensaje.
+- [x] `OnboardingController::store()`: rechaza una fecha de último periodo futura.
+- [x] `DiaryController::store()`, `storeSymptom()` y `saveRelacionesSexuales()`: rechazan fechas futuras.
+- [x] Vistas de ciclos, diario y formulario inicial: se agregó `max="<?= date('Y-m-d') ?>"` a los campos de fecha.
+- [x] `CycleController::index()`: si la fecha seleccionada por URL es futura, se reemplaza por la fecha actual.
+- [x] Las proyecciones del calendario se recalculan en cada carga a partir de los ciclos registrados y la duración promedio; se verificó que al agregar un ciclo anterior, posterior o intermedio no se solape con las fechas registradas.
+
+### Resultado / validación
+
+- [x] `php -l` OK en `Validator.php`, `CycleModel.php`, controladores de ciclos/diario/onboarding y vistas modificadas.
+- [x] Pruebas de `findOverlap()`: solape en el último día, solape al iniciar dentro de un rango, mismo día de inicio, rango que abarca un inicio sin fin, huecos permitidos y aislamiento por usuaria.
+- [x] Pruebas de fechas: hoy permitido, mañana rechazado y fecha inválida no clasificada como futura.
+- [x] Pruebas de recálculo: al agregar un ciclo anterior, el nuevo rango menstrual empieza en la fecha registrada y el día previo queda en la fase anterior; al agregar uno posterior, la nueva proyección empieza después de su fin; al agregar uno intermedio, no se solapa con los ciclos vecinos.
+- [x] No se requiere migración de base de datos.
+- [ ] Pendiente en VPS: `git pull`, recarga forzada y prueba manual de un rango solapado y de una fecha futura.
+
+## Actualización - 2026-12-02 (fin del periodo en formulario inicial y diario plegable)
+
+### Actividades realizadas
+
+- [x] `app/views/onboarding/form.php`: se agregó el campo opcional "Fecha de fin del último periodo" y se renombró el inicio como "Fecha de inicio del último periodo".
+- [x] El formulario inicial ahora precarga los datos guardados y la fecha de fin del ciclo creado desde el formulario, para evitar sobrescribirlos al volver a abrirlo.
+- [x] `OnboardingController::store()`: valida que la fecha de fin sea válida, no futura y no anterior al inicio; calcula la duración del periodo de forma inclusiva y la guarda en el ciclo inicial.
+- [x] `CycleModel::update()`: permite actualizar el ciclo inicial creado desde el formulario cuando es el único ciclo de la cuenta; así los cambios de fechas se reflejan en calendario, predicción y dashboard sin duplicar registros.
+- [x] `app/views/diary/index.php`: cada entrada se muestra como un bloque plegable con la fecha como título; al pulsarla se despliega el estado de ánimo, la emoción y la nota.
+- [x] `public/assets/css/app.css`: estilos del diario plegable; la nota conserva saltos de línea, ajusta palabras largas y tiene altura máxima con desplazamiento vertical para que el recuadro no crezca indefinidamente.
+
+### Resultado / validación
+
+- [x] `php -l` OK en `OnboardingController.php`, `CycleModel.php`, vista del formulario inicial y vista del diario.
+- [x] Pruebas de `CycleModel::update()` en modo demo: actualiza fechas y duraciones del ciclo inicial y no modifica ciclos de otra usuaria.
+- [x] Prueba de renderizado del formulario: precarga inicio, fin, duración, síntomas y casillas desde los datos existentes.
+- [x] Prueba de renderizado del diario: dos entradas plegables, fecha como título, nota larga conservada y texto "Sin nota." cuando corresponde.
+- [x] No se requiere migración de base de datos: la fecha de fin se guarda en `ciclos.fecha_fin` y la duración en `ciclos.duracion_dias`.
+- [ ] Pendiente en VPS: `git pull`, recarga forzada y prueba manual del formulario inicial con fecha de fin y del diario con una nota larga.
